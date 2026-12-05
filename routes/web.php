@@ -1,0 +1,51 @@
+
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\ProductDetailController;
+use App\Http\Controllers\ShoppingCartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BlogDetailsController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminProductController;
+use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\AdminCustomerController;
+use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\AdminContactController;
+use App\Http\Controllers\AdminFaqController;
+use App\Http\Controllers\AdminProfileController;
+
+Route::get('/', [HomeController::class, 'index'])->name('Home');
+Route::get('/product', [ProductsController::class, 'index'])->name('Product');
+Route::get('/product-details', [ProductDetailController::class, 'index'])->name('Productdetail');
+Route::get('/shopping-cart', [ShoppingCartController::class, 'index'])->name('ShoppingCart');
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('Checkout');
+Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
+Route::get('/blog-details', [BlogDetailsController::class, 'index'])->name('BlogDetails');
+Route::get('/contact', [ContactController::class, 'index'])->name('Contact');
+Route::get('/faq', [FaqController::class, 'index'])->name('FAQ');
+Route::get('/login', [LoginController::class, 'index'])->name('Login');
+Route::get('/register', [RegisterController::class, 'index'])->name('Register');
+
+// admin
+Route::get('/admin-dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+Route::get('/admin-products', [AdminProductController::class, 'index'])->name('AdminProducts');
+Route::get('/admin-products/create', [AdminProductController::class, 'create'])->name('AdminProductsCreate');
+// Route::get('/admin-products/{id}/edit', [AdminProductController::class, 'edit'])->name('AdminProductsEdit');
+Route::get('/admin-orders', [AdminOrderController::class, 'index'])->name('AdminOrders');
+Route::get('/admin-orders/{id}', [AdminOrderController::class, 'show'])->name('AdminOrdersShow');
+Route::get('/admin-customers', [AdminCustomerController::class, 'index'])->name('AdminCustomers');
+Route::get('/admin-customers/{id}', [AdminCustomerController::class, 'show'])->name('AdminCustomersShow');
+Route::get('/admin-blogs', [AdminBlogController::class, 'index'])->name('AdminBlogs');
+Route::get('/admin-blogs/create', [AdminBlogController::class, 'create'])->name('AdminBlogsCreate');
+Route::get('/admin-blogs/{id}/edit', [AdminBlogController::class, 'edit'])->name('AdminBlogsEdit');
+Route::get('/admin-contacts', [AdminContactController::class, 'index'])->name('AdminContacts');
+Route::get('/admin-faqs', [AdminFaqController::class, 'index'])->name('AdminFaqs');
+Route::get('/admin-profile', [AdminProfileController::class, 'index'])->name('AdminProfile');
