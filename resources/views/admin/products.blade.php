@@ -81,9 +81,11 @@
               </div>
             </div>  
           </div>
+
           <div class="col-auto">
             <div class="d-flex align-items-center gap-2 justify-content-lg-end">
                <button class="btn btn-light px-4"><i class="bi bi-box-arrow-right me-2"></i>Export</button>
+               <a href="{{ route('AdminProductsCreate') }}">
                <button class="btn btn-primary px-4"><i class="bi bi-plus-lg me-2"></i>Add Product</button>
             </div>
           </div>

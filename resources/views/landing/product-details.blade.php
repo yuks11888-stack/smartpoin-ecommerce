@@ -409,13 +409,13 @@
                             </div>
                             <ul>
                                 <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                <li class="quick-view"><a href="{{ route('Productdetail',1) }}">+ Lihat Detail</a></li>
                                 <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                             </ul>
                         </div>
                         <div class="pi-text">
                             <div class="catagory-name">Smartphone</div>
-                            <a href="{{ route('Productdetail') }}">
+                            <a href="{{ route('Productdetail',1) }}">
                                 <h5>Xiaomi Redmi Note 14</h5>
                             </a>
                             <div class="product-price">
@@ -434,13 +434,13 @@
                             </div>
                             <ul>
                                 <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                <li class="quick-view"><a href="{{ route('Productdetail',1) }}">+ Lihat Detail</a></li>
                                 <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                             </ul>
                         </div>
                         <div class="pi-text">
                             <div class="catagory-name">Audio</div>
-                            <a href="{{ route('Productdetail') }}">
+                            <a href="{{ route('Productdetail',1) }}">
                                 <h5>Apple AirPods 4</h5>
                             </a>
                             <div class="product-price">

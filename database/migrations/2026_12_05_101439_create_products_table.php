@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->string('nama');
+            $table->text('deskripsi')->nullable();
+            $table->string('gambar')->nullable();
+            $table->integer('harga');
+            $table->integer('stok')->default(0);
+            $table->string('kategori')->nullable();
+            $table->string('tags')->nullable();
+            $table->string('vendor')->nullable();
+            $table->string('brand')->nullable();
+            $table->string('sku')->nullable();
             $table->timestamps();
         });
     }

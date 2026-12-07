@@ -6,8 +6,9 @@ use Illuminate\Http\Request;
 
 class ProductDetailController extends Controller
 {
-     public function index()
+     public function index($id)
     {
-        return view('landing.product-details');
+        $product = Product::findOrFail($id);
+        return view('landing.product-details', compact('product'));
     }
 }

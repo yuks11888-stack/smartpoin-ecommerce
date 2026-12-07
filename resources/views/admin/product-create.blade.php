@@ -28,22 +28,24 @@
 					</div>
 				</div>
 				<!--end breadcrumb-->
-         
+        <form action="{{ route('AdminProductsStore') }}" method="POST" enctype="multipart/form-data">
+        @csrf  
+        @if ($errors->any())       
          <div class="row">
             <div class="col-12 col-lg-8">
                 <div class="card">
                    <div class="card-body">
                      <div class="mb-4">
                         <h5 class="mb-3">Product Title</h5>
-                        <input type="text" class="form-control" placeholder="write title here....">
+                        <input type="text" class="form-control" placeholder="write title name="nama">
                      </div>
                      <div class="mb-4">
                        <h5 class="mb-3">Product Description</h5>
-                       <textarea class="form-control" cols="4" rows="6" placeholder="write a description here.."></textarea>
+                       <textarea class="form-control" cols="4" rows="6" placeholder="write a description here.." name="deskripsi"></textarea>
                      </div>
                      <div class="mb-4">
                       <h5 class="mb-3">Display images</h5>
-                      <input id="fancy-file-upload" type="file" name="files" accept=".jpg, .png, image/jpeg, image/png" multiple>
+                      <input id="fancy-file-upload" type="file" name="files" accept=".jpg, .png, image/jpeg, image/png" name="gambar">
                     </div>
                     <div class="mb-4">
                       <h5 class="mb-3">Inventory</h5>
@@ -65,7 +67,7 @@
                               <div class="row g-3">
                                 <div class="col-12 col-lg-6">
                                   <h6 class="mb-2">Regular price</h6>
-                                  <input class="form-control" type="text" placeholder="$$$">
+                                  <input class="form-control" type="text" placeholder="$$$" name="harga">
                                 </div>
                                 <div class="col-12 col-lg-6">
                                   <h6 class="mb-2">Sale price</h6>
@@ -77,7 +79,7 @@
                               <h6 class="mb-3">Add to Stock</h6>
                               <div class="row g-3">
                                 <div class="col-sm-7">
-                                  <input class="form-control" type="number" placeholder="Quantity">
+                                  <input class="form-control" type="number" placeholder="Quantity" name="stok">
                                 </div>
                                 <div class="col-sm">
                                   <button class="btn btn-outline-primary"><i class="bi bi-check2 me-2"></i>Confirm</button>
@@ -221,7 +223,7 @@
                      <div class="d-flex align-items-center justify-content-between">
                       <button type="button" class="btn btn-danger px-4">Discard</button>
                       <button type="button" class="btn btn-success px-4">Save Draft</button>
-                      <button type="button" class="btn btn-primary px-4">Publish</button>
+                      <button type="submit" class="btn btn-primary px-4">Publish</button>
                      </div>
                   </div>
                 </div>
@@ -230,12 +232,16 @@
                      <h5 class="mb-3">Organize</h5>
                         <div class="row g-3">
                             <div class="col-12">
-                              <label for="AddCategory" class="form-label fw-bold">Category</label>
-                              <select class="form-select" id="AddCategory">
-                                <option value="0">Topwear</option>
-                                <option value="1">Bottomwear</option>
-                                <option value="2">Casual Tshirt</option>
-                                <option value="3">Electronic</option>
+                              <label for="AddCategory" class="form-label fw-bold">Kategori</label>
+                              <select #AddCategory name="kategori" class="form-select" id="AddCategory" >
+                                <option value="Smartphone">Smartphone</option>
+                                <option value="Laptop & Komputer">Laptop & Komputer</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Smartwatch">Smartwatch</option>
+                                <option value="Audio & Headphone">Audio & Headphone</option>
+                                <option value="Aksesoris Gadget">Aksesoris Gadget</option>
+                                <option value="Kamera">Kamera</option>
+                                <option value="Gaming">Gaming</option>
                               </select>
                             </div>
                             <div class="col-12">
@@ -293,6 +299,7 @@
                 </div>                
             
            </div><!--end row-->
-		 
+		 </form>
+
      </main>
 @endsection     
