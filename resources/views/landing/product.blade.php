@@ -23,11 +23,14 @@
                     <div class="filter-widget">
                         <h4 class="fw-title">Kategori</h4>
                         <ul class="filter-catagories">
-                            <li><a href="{{ route('Product') }}">Smartphone</a></li>
-                            <li><a href="{{ route('Product') }}">Laptop</a></li>
-                            <li><a href="{{ route('Product') }}">Tablet</a></li>
-                            <li><a href="{{ route('Product') }}">Aksesoris</a></li>
-                            <li><a href="{{ route('Product') }}">Audio</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop & Komputer</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Tablet']) }}">Tablet</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Smartwatch']) }}">Smartwatch</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Audio & Headphone']) }}">Audio & Headphone</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris Gadget</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Kamera']) }}">Kamera</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Gaming']) }}">Gaming</a></li>
                         </ul>
                     </div>
                     <div class="filter-widget">
@@ -158,7 +161,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-5 col-md-5 text-right">
-                                <p>Menampilkan 01 - 09 dari 36 Produk</p>
+                                <p>Menampilkan {{ $products->count() }} Produk</p>
                             </div>
                         </div>
                     </div>
@@ -174,13 +177,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Smartphone</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Samsung Galaxy A55 5G</h5>
                                         </a>
                                         <div class="product-price">
@@ -199,13 +202,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Laptop</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>ASUS Vivobook 14</h5>
                                         </a>
                                         <div class="product-price">
@@ -224,13 +227,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Tablet</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Samsung Galaxy Tab S9 FE</h5>
                                         </a>
                                         <div class="product-price">
@@ -249,13 +252,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Smartwatch</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Apple Watch SE</h5>
                                         </a>
                                         <div class="product-price">
@@ -274,13 +277,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Audio</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Samsung Galaxy Buds FE</h5>
                                         </a>
                                         <div class="product-price">
@@ -299,13 +302,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Aksesoris</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Logitech Wireless Mouse</h5>
                                         </a>
                                         <div class="product-price">
@@ -325,13 +328,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Powerbank</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>Anker PowerCore 20.000mAh</h5>
                                         </a>
                                         <div class="product-price">
@@ -350,13 +353,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Smartphone</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>iPhone 15 128GB</h5>
                                         </a>
                                         <div class="product-price">
@@ -375,13 +378,13 @@
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
                                         <div class="catagory-name">Audio</div>
-                                        <a href="{{ route('Productdetail') }}">
+                                        <a href="{{ route('Productdetail', 1) }}">
                                             <h5>JBL Tune 510BT</h5>
                                         </a>
                                         <div class="product-price">

@@ -65,8 +65,8 @@
                     <div class="menu-title">eCommerce</div>
                   </a>
                   <ul>
-                    <li><a href="{{ route('AdminProductsCreate') }}"><span class="material-symbols-outlined">arrow_right</span>Add Product</a></li>
-                    <li><a href="{{ route('AdminProducts') }}"><span class="material-symbols-outlined">arrow_right</span>Products</a></li>
+                    <li><a href="{{ route('AdminProductsCreate') }}"><span class="material-symbols-outlined">arrow_right</span>Tambah Produk</a></li>
+                    <li><a href="{{ route('AdminProducts') }}"><span class="material-symbols-outlined">arrow_right</span>Produk</a></li>
                     <li><a href="{{ route('AdminCustomers') }}"><span class="material-symbols-outlined">arrow_right</span>Customers</a></li>
                     <li><a href="{{ route('AdminCustomersShow', 1) }}"><span class="material-symbols-outlined">arrow_right</span>Customer Details</a></li>
                     <li><a href="{{ route('AdminOrders') }}"><span class="material-symbols-outlined">arrow_right</span>Orders</a></li>

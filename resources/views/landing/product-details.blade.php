@@ -130,7 +130,7 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="product-pic-zoom">
-                                <img class="product-big-img" src="{{ asset('assets/img/product-single/product-1.jpg') }}" alt="">
+                                <img class="product-big-img" src="{{ asset('storage/produk/' . $product->gambar) }}" alt="">
                                 <div class="zoom-icon">
                                     <i class="fa fa-search-plus"></i>
                                 </div>
@@ -151,8 +151,8 @@
                         <div class="col-lg-6">
                             <div class="product-details">
                                 <div class="pd-title">
-                                    <span>Samsung</span>
-                                    <h3>Samsung Galaxy A56 5G</h3>
+                                    <span>{{ $product->brand }}</span>
+                                    <h3>{{ $product->nama }}</h3>
                                     <a href="#" class="heart-icon"><i class="icon_heart_alt"></i></a>
                                 </div>
                                 <div class="pd-rating">
@@ -164,8 +164,8 @@
                                     <span>(5)</span>
                                 </div>
                                 <div class="pd-desc">
-                                    <p>Samsung Galaxy A56 5G hadir dengan desain modern dan layar Super AMOLED yang jernih. Dilengkapi kamera berkualitas, performa responsif, serta konektivitas 5G untuk mendukung aktivitas sehari-hari, hiburan, dan produktivitas.</p>
-                                    <h4>Rp5.499.000 <span>Rp6.499.000</span></h4>
+                                    <p>{{ $product->deskripsi }}</p>
+                                    <h4>Rp{{ number_format($product->harga, 0, ',', '.') }}</h4>
                                 </div>
                                 <div class="pd-color">
                                     <h6>Warna</h6>
@@ -244,7 +244,7 @@
                                         <div class="row">
                                             <div class="col-lg-7">
                                                 <h5>Pengenalan Produk</h5>
-                                                <p>Samsung Galaxy A56 5G merupakan smartphone yang dirancang untuk mendukung kebutuhan digital masa kini. Dengan desain elegan dan layar Super AMOLED, pengguna dapat menikmati tampilan yang tajam dan nyaman untuk menonton video, bermain game, maupun menjelajahi media sosial.</p>
+                                                <p>{{ $product->deskripsi }}</p>
                                                 <h5>Fitur Unggulan</h5>
                                                 <p>Smartphone ini dilengkapi konektivitas 5G, kamera berkualitas untuk mengabadikan momen, kapasitas penyimpanan yang memadai, serta baterai yang mendukung penggunaan sehari-hari. Performa perangkat juga dirancang agar tetap responsif untuk berbagai aktivitas.</p>
                                             </div>

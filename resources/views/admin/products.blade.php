@@ -152,7 +152,7 @@
                        <td>
                          <div class="dropdown">
                            <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                            confirm('Yakin ingin menghapus produk ini?')">Hapus</a></li>
+                            confirm"('Yakin ingin menghapus produk ini?')">Hapus</a></li>
                            </ul>
                          </div>
                        </td>
