@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 @section('content')
-<main class="page-content">
+<main>
        <!--breadcrumb-->
 		<div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
 			<div class="breadcrumb-title pe-3">eCommerce</div>
@@ -152,7 +152,11 @@
                        <td>
                          <div class="dropdown">
                            <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                            confirm"('Yakin ingin menghapus produk ini?')">Hapus</a></li>
+                             <i class="bi bi-three-dots"></i>
+                           </button>
+                           <ul class="dropdown-menu">
+                             <li><a class="dropdown-item" href="{{ route('AdminProductsEdit', $product->id) }}">Edit</a></li>
+                             <li><a class="dropdown-item" href="{{ route('AdminProductsDelete', $product->id) }}" onclick="return confirm('Yakin ingin menghapus produk ini?')">Hapus</a></li>
                            </ul>
                          </div>
                        </td>
