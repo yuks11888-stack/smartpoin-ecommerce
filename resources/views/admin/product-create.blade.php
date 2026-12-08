@@ -30,22 +30,30 @@
 				<!--end breadcrumb-->
         <form action="{{ route('AdminProductsStore') }}" method="POST" enctype="multipart/form-data">
         @csrf  
-        @if ($errors->any())       
+        @if ($errors->any())
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+                @endforeach
+              </ul>
+            </div>
+        @endif      
          <div class="row">
             <div class="col-12 col-lg-8">
                 <div class="card">
                    <div class="card-body">
                      <div class="mb-4">
-                        <h5 class="mb-3">Product Title</h5>
-                        <input type="text" class="form-control" placeholder="write title name="nama">
+                        <h5 class="mb-3">Judul Produk</h5>
+                        <input type="text" class="form-control" placeholder="write title here...." name="nama">
                      </div>
                      <div class="mb-4">
-                       <h5 class="mb-3">Product Description</h5>
+                       <h5 class="mb-3">Deskripsi Produk</h5>
                        <textarea class="form-control" cols="4" rows="6" placeholder="write a description here.." name="deskripsi"></textarea>
                      </div>
                      <div class="mb-4">
                       <h5 class="mb-3">Display images</h5>
-                      <input id="fancy-file-upload" type="file" name="files" accept=".jpg, .png, image/jpeg, image/png" name="gambar">
+                      <input id="fancy-file-upload" type="file" name="gambar" accept=".jpg, .png, image/jpeg, image/png">
                     </div>
                     <div class="mb-4">
                       <h5 class="mb-3">Inventory</h5>
@@ -82,7 +90,7 @@
                                   <input class="form-control" type="number" placeholder="Quantity" name="stok">
                                 </div>
                                 <div class="col-sm">
-                                  <button class="btn btn-outline-primary"><i class="bi bi-check2 me-2"></i>Confirm</button>
+                                  <button type="button" class="btn btn-outline-primary"><i class="bi bi-check2 me-2"></i>Confirm</button>
                                 </div>
                               </div>
                               <table class="mt-3">
@@ -233,7 +241,7 @@
                         <div class="row g-3">
                             <div class="col-12">
                               <label for="AddCategory" class="form-label fw-bold">Kategori</label>
-                              <select #AddCategory name="kategori" class="form-select" id="AddCategory" >
+                              <select name="kategori" class="form-select" id="AddCategory" >
                                 <option value="Smartphone">Smartphone</option>
                                 <option value="Laptop & Komputer">Laptop & Komputer</option>
                                 <option value="Tablet">Tablet</option>
@@ -250,7 +258,7 @@
                             </div>
                             <div class="col-12">
                               <label for="Tags" class="form-label fw-bold">Tags</label>
-                              <input type="text" class="form-control" id="Tags" placeholder="Tags">
+                              <input type="text" class="form-control" id="Tags" placeholder="Tags" name="tags">
                             </div>
                             <div class="col-12">
                               <div class="d-flex align-items-center gap-2">
@@ -261,7 +269,7 @@
                             </div>
                             <div class="col-12">
                               <label for="Vendor" class="form-label fw-bold">Vendor</label>
-                              <input type="text" class="form-control" id="Vendor" placeholder="Vendor">
+                              <input type="text" class="form-control" id="Vendor" placeholder="Vendor" name="vendor">
                             </div>
                           </div><!--end row-->
                        </div>
@@ -273,11 +281,11 @@
                       <div class="row g-3">
                         <div class="col-12">
                           <label for="Brand" class="form-label fw-bold">Brand</label>
-                          <input type="text" class="form-control" id="Brand" placeholder="Brand">
+                          <input type="text" class="form-control" id="Brand" placeholder="Brand" name="brand">
                          </div>
                         <div class="col-12">
                           <label for="SKU" class="form-label fw-bold">SKU</label>
-                          <input type="text" class="form-control" id="SKU" placeholder="SKU">
+                          <input type="text" class="form-control" id="SKU" placeholder="SKU" name="sku">
                          </div>
                          <div class="col-12">
                           <label for="Color" class="form-label fw-bold">Color</label>

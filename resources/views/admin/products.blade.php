@@ -85,12 +85,15 @@
           <div class="col-auto">
             <div class="d-flex align-items-center gap-2 justify-content-lg-end">
                <button class="btn btn-light px-4"><i class="bi bi-box-arrow-right me-2"></i>Export</button>
-               <a href="{{ route('AdminProductsCreate') }}">
-               <button class="btn btn-primary px-4"><i class="bi bi-plus-lg me-2"></i>Add Product</button>
+               <a href="{{ route('AdminProductsCreate') }}" class="btn btn-primary px-4"><i class="bi bi-plus-lg me-2"></i>Tambah Produk</a>
             </div>
           </div>
         </div><!--end row-->
 
+         @if (session('sukses'))
+            <div class="alert alert-success">{{ session('sukses') }}</div>
+        @endif
+        
         <div class="card mt-4">
           <div class="card-body">
             <div class="product-table">
@@ -112,456 +115,49 @@
                     </tr>
                    </thead>
                    <tbody>
+                     @foreach ($products as $product)
                      <tr>
                        <td>
                          <input class="form-check-input" type="checkbox">
                        </td>
                        <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/01.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
+                         <div class="d-flex align-items-center gap-3">
+                           <div class="product-box">
+                             <img src="{{ asset('storage/produk/' . $product->gambar) }}" alt="">
+                           </div>
+                           <div class="product-info">
+                             <a href="javascript:;" class="product-title">{{ $product->nama }}</a>
+                             <p class="mb-0 product-category">Brand : {{ $product->brand }}</p>
+                           </div>
+                         </div>
                        </td>
-                       <td>$49</td>
-                       <td>Palazzos</td>
+                       <td>Rp{{ number_format($product->harga, 0, ',', '.') }}</td>
+                       <td>{{ $product->kategori }}</td>
                        <td>
                          <div class="product-tags">
-                            <a href="javascript:;" class="btn-tags">Jeans</a>
-                            <a href="javascript:;" class="btn-tags">iPhone</a>
-                            <a href="javascript:;" class="btn-tags">Laptops</a>
-                            <a href="javascript:;" class="btn-tags">Mobiles</a>
-                            <a href="javascript:;" class="btn-tags">Wallets</a>
+                           <a href="javascript:;" class="btn-tags">{{ $product->tags }}</a>
                          </div>
                        </td>
                        <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                        </td>
-                       <td>
-                        <a href="javascript:;">Michle Shoes England</a>
+                        <div class="product-rating"> 
+                          <i class="bi bi-star-half text-warning me-2"></i><span>-</span>
+                         </div>
                        </td>
                        <td>
-                         Nov 12, 10:45 PM
+                         <a href="javascript:;">{{ $product->vendor }}</a>
                        </td>
                        <td>
-                        <div class="dropdown">
+                         {{ $product->created_at->format('d M Y, H:i') }}
+                       </td>
+                       <td>
+                         <div class="dropdown">
                            <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                          <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                          </ul>
-                        </div>
+                            confirm('Yakin ingin menghapus produk ini?')">Hapus</a></li>
+                           </ul>
+                         </div>
                        </td>
                      </tr>
-                     <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/02.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/03.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/04.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/05.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/06.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/07.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/08.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                          <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input class="form-check-input" type="checkbox">
-                      </td>
-                      <td>
-					    <div class="d-flex align-items-center gap-3">
-						   <div class="product-box">
-                            <img src="assets/images/products/09.webp" alt="">
-                            </div>
-						   <div class="product-info">
-						    <a href="javascript:;" class="product-title">Women Pink Floral Printed</a>
-						    <p class="mb-0 product-category">Category : Fashion</p>
-						   </div>
-						 </div>
-                       </td>
-                      <td>$49</td>
-                      <td>Palazzos</td>
-                      <td>
-                        <div class="product-tags">
-                          <a href="javascript:;" class="btn-tags">Jeans</a>
-                          <a href="javascript:;" class="btn-tags">iPhone</a>
-                          <a href="javascript:;" class="btn-tags">Laptops</a>
-                          <a href="javascript:;" class="btn-tags">Mobiles</a>
-                          <a href="javascript:;" class="btn-tags">Wallets</a>
-                       </div>
-                      </td>
-                      <td>
-                       <div class="product-rating">
-                          <i class="bi bi-star-half text-warning me-2"></i><span>4.8</span>
-                       </div>
-                      </td>
-                      <td>
-                       <a href="javascript:;">Michle Shoes England</a>
-                      </td>
-                      <td>
-                        Nov 12, 10:45 PM
-                      </td>
-                      <td>
-                       <div class="dropdown">
-                         <button class="btn btn-sm btn-light border dropdown-toggle dropdown-toggle-nocaret" type="button" data-bs-toggle="dropdown">
-                           <i class="bi bi-three-dots"></i>
-                         </button>
-                         <ul class="dropdown-menu">
-                           <li><a class="dropdown-item" href="#">Action</a></li>
-                           <li><a class="dropdown-item" href="#">Another action</a></li>
-                           <li><a class="dropdown-item" href="#">Something else here</a></li>
-                         </ul>
-                       </div>
-                      </td>
-                    </tr>
+                     @endforeach
 
                    </tbody>
                  </table>

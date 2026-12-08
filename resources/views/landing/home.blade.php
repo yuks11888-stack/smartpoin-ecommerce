@@ -98,13 +98,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>Samsung Galaxy A56 5G</h5>
                                 </a>
                                 <div class="product-price">
@@ -121,13 +121,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>Xiaomi Redmi Note 14</h5>
                                 </a>
                                 <div class="product-price">
@@ -143,13 +143,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Audio</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>Apple AirPods 4</h5>
                                 </a>
                                 <div class="product-price">
@@ -165,13 +165,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Smartwatch</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>Samsung Galaxy Watch 7</h5>
                                 </a>
                                 <div class="product-price">
@@ -245,13 +245,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>iPhone 16</h5>
                                 </a>
                                 <div class="product-price">
@@ -267,13 +267,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Laptop</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>ASUS Vivobook 14</h5>
                                 </a>
                                 <div class="product-price">
@@ -289,13 +289,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Audio</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>JBL Tune 770NC</h5>
                                 </a>
                                 <div class="product-price">
@@ -311,13 +311,13 @@
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail') }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
                                 <div class="catagory-name">Aksesori</div>
-                                <a href="{{ route('Productdetail') }}">
+                                <a href="{{ route('Productdetail', 1) }}">
                                     <h5>Logitech MX Master 3S</h5>
                                 </a>
                                 <div class="product-price">

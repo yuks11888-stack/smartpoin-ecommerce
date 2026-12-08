@@ -6,5 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    //
+    protected $fillable = [
+        'nama',
+        'deskripsi',
+        'gambar',
+        'harga',
+        'stok',
+        'kategori',
+        'tags',
+        'vendor',
+        'brand',
+        'sku',
+    ];
 }
