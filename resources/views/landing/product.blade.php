@@ -167,234 +167,33 @@
                     </div>
                     <div class="product-list">
                         <div class="row">
+                             @foreach ($products as $product)
                             <div class="col-lg-4 col-sm-6">
                                 <div class="product-item">
                                     <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-1.jpg') }}" alt="">
+                                        <img src="{{ asset('storage/produk/' . $product->gambar) }}" alt="">
                                         <div class="sale pp-sale">Diskon</div>
                                         <div class="icon">
                                             <i class="icon_heart_alt"></i>
                                         </div>
                                         <ul>
                                             <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
+                                            <li class="quick-view"><a href="{{ route('Productdetail', $product->id) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="pi-text">
-                                        <div class="catagory-name">Smartphone</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Samsung Galaxy A55 5G</h5>
+                                        <div class="catagory-name">{{ $product->kategori }}</div>
+                                        <a href="{{ route('Productdetail', $product->id) }}">
+                                            <h5>{{ $product->nama }}</h5>
                                         </a>
                                         <div class="product-price">
-                                            Rp5.499.000
-                                            <span>Rp5.999.000</span>
+                                            Rp{{ number_format($product->harga, 0, ',', '.') }}
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-2.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Laptop</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>ASUS Vivobook 14</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp8.499.000
-                                            <span>Rp8.999.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-3.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Tablet</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Samsung Galaxy Tab S9 FE</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp6.499.000
-                                            <span>Rp6.999.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-4.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Smartwatch</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Apple Watch SE</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp3.499.000
-                                            <span>Rp3.999.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-5.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Audio</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Samsung Galaxy Buds FE</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp1.099.000
-                                            <span>Rp1.299.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-6.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Aksesoris</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Logitech Wireless Mouse</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp299.000
-                                            <span>Rp349.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-7.jpg') }}" alt="">
-                                        <div class="sale pp-sale">Diskon</div>
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Powerbank</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>Anker PowerCore 20.000mAh</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp499.000
-                                            <span>Rp599.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-8.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Smartphone</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>iPhone 15 128GB</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp12.499.000
-                                            <span>Rp13.499.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="product-item">
-                                    <div class="pi-pic">
-                                        <img src="{{ asset('assets/img/products/product-9.jpg') }}" alt="">
-                                        <div class="icon">
-                                            <i class="icon_heart_alt"></i>
-                                        </div>
-                                        <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                            <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                            <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="pi-text">
-                                        <div class="catagory-name">Audio</div>
-                                        <a href="{{ route('Productdetail', 1) }}">
-                                            <h5>JBL Tune 510BT</h5>
-                                        </a>
-                                        <div class="product-price">
-                                            Rp599.000
-                                            <span>Rp699.000</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                            @endforeach
                     </div>
                     <div class="loading-more">
                         <i class="icon_loading"></i>

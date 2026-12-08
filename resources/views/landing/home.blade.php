@@ -236,95 +236,30 @@
                         </ul>
                     </div>
                     <div class="product-slider owl-carousel">
+                        @foreach ($produkPilihan as $produk)
                         <div class="product-item">
                             <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/man-1.jpg') }}" alt="">
-                                <div class="sale">Sale</div>
+                                <img src="{{ asset('storage/produk/' . $produk->gambar) }}" alt="">
                                 <div class="icon">
                                     <i class="icon_heart_alt"></i>
                                 </div>
                                 <ul>
                                     <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', $produk->id) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
-                                <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>iPhone 16</h5>
+                                <div class="catagory-name">{{ $produk->kategori }}</div>
+                                <a href="{{ route('Productdetail', $produk->id) }}">
+                                    <h5>{{ $produk->nama }}</h5>
                                 </a>
                                 <div class="product-price">
-                                    Rp13.999.000
+                                    Rp{{ number_format($produk->harga, 0, ',', '.') }}
                                 </div>
                             </div>
                         </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/man-2.jpg') }}" alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Laptop</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>ASUS Vivobook 14</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp8.499.000
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/man-3.jpg') }}" alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Audio</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>JBL Tune 770NC</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp1.299.000
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/man-4.jpg') }}" alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Aksesori</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>Logitech MX Master 3S</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp1.499.000
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-lg-3 offset-lg-1">

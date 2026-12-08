@@ -263,9 +263,9 @@
                             </div>
                             <div class="col-12">
                               <div class="d-flex align-items-center gap-2">
-                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">Woman <i class="bi bi-x"></i></a>
-                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">Fashion <i class="bi bi-x"></i></a>
-                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">Furniture <i class="bi bi-x"></i></a>
+                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">Smartphone<i class="bi bi-x"></i></a>
+                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">Android<i class="bi bi-x"></i></a>
+                                <a href="javascript:;" class="btn btn-sm btn-light border shadow-sm">5G<i class="bi bi-x"></i></a>
                               </div>
                             </div>
                             <div class="col-12">
