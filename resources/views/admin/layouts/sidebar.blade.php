@@ -352,9 +352,13 @@
                 <li>
                   <div class="dropdown-divider mb-0"></div>
                 </li>
-                <li><a class="dropdown-item" href="javascript:;"><span class="material-symbols-outlined me-2">
-                  logout
-                  </span><span>Logout</span></a>
+                 <li>
+                  <form action="{{ route('Logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="dropdown-item"><span class="material-symbols-outlined me-2">
+                      logout
+                      </span><span>Logout</span></button>
+                  </form>
                 </li>
               </ul>
           </div>

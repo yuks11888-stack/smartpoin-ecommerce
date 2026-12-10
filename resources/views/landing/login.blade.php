@@ -22,26 +22,34 @@
                 <div class="col-lg-6 offset-lg-3">
                     <div class="login-form">
                         <h2>Login</h2>
-                        <form action="#">
+
+                        @if (session('sukses'))
+                            <div class="alert alert-success">{{ session('sukses') }}</div>
+                        @endif
+                        @if ($errors->any())
+                            <div class="alert alert-danger">{{ $errors->first() }}</div>
+                        @endif
+                        <form action="{{ route('LoginStore') }}" method="POST">
+                            @csrf
                             <div class="group-input">
-                                <label for="username">Username or email address *</label>
-                                <input type="text" id="username">
+                                <label for="username">Email *</label>
+                                <input type="email" id="username" name="email" value="{{ old('email') }}">
                             </div>
                             <div class="group-input">
                                 <label for="pass">Password *</label>
-                                <input type="text" id="pass">
+                                <input type="password" id="pass" name="password">
                             </div>
                             <div class="group-input gi-check">
                                 <div class="gi-more">
                                     <label for="save-pass">
-                                        Save Password
-                                        <input type="checkbox" id="save-pass">
+                                        Ingat Saya
+                                        <input type="checkbox" id="save-pass" name="remember">
                                         <span class="checkmark"></span>
                                     </label>
-                                    <a href="#" class="forget-pass">Forget your Password</a>
+                                    <a href="#" class="forget-pass">Lupa Password</a>
                                 </div>
                             </div>
-                            <button type="submit" class="site-btn login-btn">Sign In</button>
+                            <button type="submit" class="site-btn login-btn">Masuk</button>
                         </form>
                         <div class="switch-login">
                             <a href="{{ route('Register') }}" class="or-login">Or Create An Account</a>

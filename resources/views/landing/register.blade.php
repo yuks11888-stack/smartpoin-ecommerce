@@ -22,20 +22,28 @@
                 <div class="col-lg-6 offset-lg-3">
                     <div class="register-form">
                         <h2>Register</h2>
-                        <form action="#">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">{{ $errors->first() }}</div>
+                        @endif
+                        <form action="{{ route('RegisterStore') }}" method="POST">
+                            @csrf
                             <div class="group-input">
-                                <label for="username">Username or email address *</label>
-                                <input type="text" id="username">
+                                <label for="name">Nama *</label>
+                                <input type="text" id="name" name="name" value="{{ old('name') }}">
+                            </div>
+                            <div class="group-input">
+                                <label for="username">Email *</label>
+                                <input type="email" id="username" name="email" value="{{ old('email') }}">
                             </div>
                             <div class="group-input">
                                 <label for="pass">Password *</label>
-                                <input type="text" id="pass">
+                                <input type="password" id="pass" name="password">
                             </div>
                             <div class="group-input">
-                                <label for="con-pass">Confirm Password *</label>
-                                <input type="text" id="con-pass">
+                                <label for="con-pass">Konfirmasi Password *</label>
+                                <input type="password" id="con-pass" name="password_confirmation">
                             </div>
-                            <button type="submit" class="site-btn register-btn">REGISTER</button>
+                            <button type="submit" class="site-btn register-btn">Daftar</button>
                         </form>
                         <div class="switch-login">
                             <a href="{{ route('Login') }}" class="or-login">Or Login</a>

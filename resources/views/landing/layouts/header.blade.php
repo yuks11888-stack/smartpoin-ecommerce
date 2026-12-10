@@ -12,7 +12,15 @@
                 </div>
             </div>
             <div class="ht-right">
-                <a href="{{ route('Login') }}" class="login-panel"><i class="fa fa-user"></i>Login</a>
+                @auth
+                    <form action="{{ route('Logout') }}" method="POST" class="login-panel">
+                        @csrf
+                        <button type="submit" style="border:0; background:none; padding:0;"><i class="fa fa-user"></i> Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('Login') }}" class="login-panel"><i class="fa fa-user"></i>Login</a>
+                @endauth
+                
                 <div class="lan-selector">
                     <select class="language_drop" name="countries" id="countries" style="width:300px;">
                         <option value='yt' data-image="{{ asset('assets/img/flag-1.jpg') }}" data-imagecss="flag yt"
