@@ -20,7 +20,7 @@
                 @else
                     <a href="{{ route('Login') }}" class="login-panel"><i class="fa fa-user"></i>Login</a>
                 @endauth
-                
+
                 <div class="lan-selector">
                     <select class="language_drop" name="countries" id="countries" style="width:300px;">
                         <option value='yt' data-image="{{ asset('assets/img/flag-1.jpg') }}" data-imagecss="flag yt"
@@ -59,51 +59,42 @@
                 </div>
                 <div class="col-lg-3 text-right col-md-3">
                     <ul class="nav-right">
-                        <li class="heart-icon">
-                            <a href="#">
-                                <i class="icon_heart_alt"></i>
-                                <span>1</span>
-                            </a>
-                        </li>
+                        @php
+                            $isiKeranjang = session('keranjang', []);
+                            $totalHeader = 0;
+                            foreach ($isiKeranjang as $item) {
+                                $totalHeader += $item['harga'] * $item['jumlah'];
+                            }
+                        @endphp
                         <li class="cart-icon">
                             <a href="{{ route('ShoppingCart') }}">
                                 <i class="icon_bag_alt"></i>
-                                <span>3</span>
+                                <span>{{ count($isiKeranjang) }}</span>
                             </a>
                             <div class="cart-hover">
                                 <div class="select-items">
                                     <table>
                                         <tbody>
+                                            @foreach ($isiKeranjang as $id => $item)
                                             <tr>
-                                                <td class="si-pic"><img src="{{ asset('assets/img/select-product-1.jpg') }}" alt=""></td>
+                                                <td class="si-pic"><img src="{{ asset('storage/produk/' . $item['gambar']) }}" width="70" alt=""></td>
                                                 <td class="si-text">
                                                     <div class="product-selected">
-                                                        <p>Rp5.499.000 x 1</p>
-                                                        <h6>Samsung Galaxy A56 5G</h6>
+                                                        <p>Rp{{ number_format($item['harga'], 0, ',', '.') }} x {{ $item['jumlah'] }}</p>
+                                                        <h6>{{ $item['nama'] }}</h6>
                                                     </div>
                                                 </td>
                                                 <td class="si-close">
-                                                    <i class="ti-close"></i>
+                                                    <a href="{{ route('KeranjangHapus', $id) }}"><i class="ti-close"></i></a>
                                                 </td>
                                             </tr>
-                                            <tr>
-                                                <td class="si-pic"><img src="{{ asset('assets/img/select-product-2.jpg') }}" alt=""></td>
-                                                <td class="si-text">
-                                                    <div class="product-selected">
-                                                        <p>Rp2.799.000 x 1</p>
-                                                        <h6>Xiaomi Redmi Note 14</h6>
-                                                    </div>
-                                                </td>
-                                                <td class="si-close">
-                                                    <i class="ti-close"></i>
-                                                </td>
-                                            </tr>
+                                            @endforeach
                                         </tbody>
                                     </table>
                                 </div>
                                 <div class="select-total">
                                     <span>Total:</span>
-                                    <h5>Rp8.298.000</h5>
+                                    <h5>Rp{{ number_format($totalHeader, 0, ',', '.') }}</h5>
                                 </div>
                                 <div class="select-button">
                                     <a href="{{ route('ShoppingCart') }}" class="primary-btn view-card">LIHAT KERANJANG</a>
@@ -111,7 +102,7 @@
                                 </div>
                             </div>
                         </li>
-                        <li class="cart-price">Rp8.298.000</li>
+                        <li class="cart-price">Rp{{ number_format($totalHeader, 0, ',', '.') }}</li>
                     </ul>
                 </div>
             </div>

@@ -177,7 +177,7 @@
                                             <i class="icon_heart_alt"></i>
                                         </div>
                                         <ul>
-                                            <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
+                                            <li class="w-icon active"><a href="{{ route('KeranjangTambah', $product->id) }}"><i class="icon_bag_alt"></i></a></li>
                                             <li class="quick-view"><a href="{{ route('Productdetail', $product->id) }}">+ Lihat Detail</a></li>
                                             <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                         </ul>

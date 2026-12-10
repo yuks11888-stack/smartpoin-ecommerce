@@ -202,12 +202,14 @@
                                         <label for="xl-size">12GB RAM</label>
                                     </div>
                                 </div>
-                                <div class="quantity">
-                                    <div class="pro-qty">
-                                        <input type="text" value="1">
+                                <form action="{{ route('KeranjangTambah', $product->id) }}" method="GET">
+                                    <div class="quantity">
+                                        <div class="pro-qty">
+                                            <input type="text" name="jumlah" value="1">
+                                        </div>
+                                        <button type="submit" class="primary-btn pd-cart" style="border:none;">Tambah ke Keranjang</button>
                                     </div>
-                                    <a href="{{ route('ShoppingCart') }}" class="primary-btn pd-cart">Tambah ke Keranjang</a>
-                                </div>
+                                </form>
                                 <ul class="pd-tags">
                                     <li><span>KATEGORI</span>: Smartphone, Samsung, Gadget</li>
                                     <li><span>TAGS</span>: Samsung, Galaxy A56, Smartphone 5G</li>

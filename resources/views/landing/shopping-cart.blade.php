@@ -21,6 +21,11 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
+                    @if (session('sukses'))
+                        <div class="alert alert-success">{{ session('sukses') }}</div>
+                    @endif
+                    <form id="form-keranjang" action="{{ route('KeranjangUpdate') }}" method="POST">
+                    @csrf
                     <div class="cart-table">
                         <table>
                             <thead>
@@ -34,62 +39,37 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                 @forelse ($keranjang as $id => $item)
                                 <tr>
-                                    <td class="cart-pic first-row"><img src="{{ asset('assets/img/cart-page/product-1.jpg') }}" alt=""></td>
+                                    <td class="cart-pic first-row"><img src="{{ asset('storage/produk/' . $item['gambar']) }}" width="150" alt=""></td>
                                     <td class="cart-title first-row">
-                                        <h5>Samsung Galaxy A56 5G</h5>
+                                        <h5>{{ $item['nama'] }}</h5>
                                     </td>
-                                    <td class="p-price first-row">Rp5.499.000</td>
+                                    <td class="p-price first-row">Rp{{ number_format($item['harga'], 0, ',', '.') }}</td>
                                     <td class="qua-col first-row">
                                         <div class="quantity">
                                             <div class="pro-qty">
-                                                <input type="text" value="1">
+                                                <input type="text" name="jumlah[{{ $id }}]" value="{{ $item['jumlah'] }}">
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="total-price first-row">Rp5.499.000</td>
-                                    <td class="close-td first-row"><i class="ti-close"></i></td>
+                                    <td class="total-price first-row">Rp{{ number_format($item['harga'] * $item['jumlah'], 0, ',', '.') }}</td>
+                                    <td class="close-td first-row"><a href="{{ route('KeranjangHapus', $id) }}"><i class="ti-close"></i></a></td>
                                 </tr>
+                                @empty
                                 <tr>
-                                    <td class="cart-pic"><img src="{{ asset('assets/img/cart-page/product-2.jpg') }}" alt=""></td>
-                                    <td class="cart-title">
-                                        <h5>Xiaomi Redmi Note 14</h5>
-                                    </td>
-                                    <td class="p-price">Rp2.799.000</td>
-                                    <td class="qua-col">
-                                        <div class="quantity">
-                                            <div class="pro-qty">
-                                                <input type="text" value="1">
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="total-price">Rp2.799.000</td>
-                                    <td class="close-td"><i class="ti-close"></i></td>
+                                    <td colspan="6" class="first-row">Keranjang masih kosong</td>
                                 </tr>
-                                <tr>
-                                    <td class="cart-pic"><img src="{{ asset('assets/img/cart-page/product-3.jpg') }}" alt=""></td>
-                                    <td class="cart-title">
-                                        <h5>Apple AirPods 4</h5>
-                                    </td>
-                                    <td class="p-price">Rp2.499.000</td>
-                                    <td class="qua-col">
-                                        <div class="quantity">
-                                            <div class="pro-qty">
-                                                <input type="text" value="1">
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="total-price">Rp2.499.000</td>
-                                    <td class="close-td"><i class="ti-close"></i></td>
-                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
+                    </form>
                     <div class="row">
                         <div class="col-lg-4">
                             <div class="cart-buttons">
                                 <a href="{{ route('Product') }}" class="primary-btn continue-shop">Lanjut Belanja</a>
-                                <a href="{{ route('ShoppingCart') }}" class="primary-btn up-cart">Perbarui Keranjang</a>
+                                <button type="submit" form="form-keranjang" class="primary-btn up-cart">Perbarui Keranjang</button>
                             </div>
                             <div class="discount-coupon">
                                 <h6>Kode Diskon</h6>
@@ -102,8 +82,8 @@
                         <div class="col-lg-4 offset-lg-4">
                             <div class="proceed-checkout">
                                 <ul>
-                                    <li class="subtotal">Subtotal <span>Rp10.797.000</span></li>
-                                    <li class="cart-total">Total <span>Rp10.797.000</span></li>
+                                    <li class="subtotal">Subtotal <span>Rp{{ number_format($total, 0, ',', '.') }}</span></li>
+                                    <li class="cart-total">Total <span>Rp{{ number_format($total, 0, ',', '.') }}</span></li>
                                 </ul>
                                 <a href="{{ route('Checkout') }}" class="proceed-btn">LANJUT KE PEMBAYARAN</a>
                             </div>

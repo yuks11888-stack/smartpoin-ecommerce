@@ -89,96 +89,30 @@
                         </ul>
                     </div>
                     <div class="product-slider owl-carousel">
+                        @foreach ($produkTerbaru as $produk)
                         <div class="product-item">
                             <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/product-1.png') }}" alt="">
-                                <div class="sale">Sale</div>
+                                <img src="{{ asset('storage/produk/' . $produk->gambar) }}" alt="">
                                 <div class="icon">
                                     <i class="icon_heart_alt"></i>
                                 </div>
                                 <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
+                                    <li class="w-icon active"><a href="{{ route('KeranjangTambah', $produk->id) }}"><i class="icon_bag_alt"></i></a></li>
+                                    <li class="quick-view"><a href="{{ route('Productdetail', $produk->id) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
                             </div>
                             <div class="pi-text">
-                                <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>Samsung Galaxy A56 5G</h5>
+                                <div class="catagory-name">{{ $produk->kategori }}</div>
+                                <a href="{{ route('Productdetail', $produk->id) }}">
+                                    <h5>{{ $produk->nama }}</h5>
                                 </a>
                                 <div class="product-price">
-                                    Rp5.499.000
-                                    <span>Rp6.499.000</span>
+                                    Rp{{ number_format($produk->harga, 0, ',', '.') }}
                                 </div>
                             </div>
                         </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/product-2.png') }}"  alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Smartphone</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>Xiaomi Redmi Note 14</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp2.799.000
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/product-3.png') }}" alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Audio</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>Apple AirPods 4</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp2.499.000
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-item">
-                            <div class="pi-pic">
-                                <img src="{{ asset('assets/img/products/product-4.png') }}" alt="">
-                                <div class="icon">
-                                    <i class="icon_heart_alt"></i>
-                                </div>
-                                <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                    <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Quick View</a></li>
-                                    <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                                </ul>
-                            </div>
-                            <div class="pi-text">
-                                <div class="catagory-name">Smartwatch</div>
-                                <a href="{{ route('Productdetail', 1) }}">
-                                    <h5>Samsung Galaxy Watch 7</h5>
-                                </a>
-                                <div class="product-price">
-                                    Rp3.499.000
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -244,7 +178,7 @@
                                     <i class="icon_heart_alt"></i>
                                 </div>
                                 <ul>
-                                    <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
+                                    <li class="w-icon active"><a href="{{ route('KeranjangTambah', $produk->id) }}"><i class="icon_bag_alt"></i></a></li>
                                     <li class="quick-view"><a href="{{ route('Productdetail', $produk->id) }}">+ Quick View</a></li>
                                     <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
                                 </ul>
