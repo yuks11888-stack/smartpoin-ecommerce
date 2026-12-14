@@ -29,11 +29,18 @@ Route::get('/shopping-cart', [ShoppingCartController::class, 'index'])->name('Sh
 Route::get('/shopping-cart/tambah/{id}', [ShoppingCartController::class, 'tambah'])->name('KeranjangTambah');
 Route::post('/shopping-cart/update', [ShoppingCartController::class, 'update'])->name('KeranjangUpdate');
 Route::get('/shopping-cart/hapus/{id}', [ShoppingCartController::class, 'hapus'])->name('KeranjangHapus');
-Route::get('/checkout', [CheckoutController::class, 'index'])->name('Checkout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('Checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('CheckoutStore');
+    Route::get('/pesanan/{id}', [CheckoutController::class, 'pesanan'])->name('Pesanan');
+});
+
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
 Route::get('/blog-details', [BlogDetailsController::class, 'index'])->name('BlogDetails');
 Route::get('/contact', [ContactController::class, 'index'])->name('Contact');
 Route::get('/faq', [FaqController::class, 'index'])->name('FAQ');
+
 Route::get('/login', [LoginController::class, 'index'])->name('Login');
 Route::get('/register', [RegisterController::class, 'index'])->name('Register');
 Route::post('/login', [LoginController::class, 'store'])->name('LoginStore');
