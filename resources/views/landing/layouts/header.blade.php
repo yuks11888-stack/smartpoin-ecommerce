@@ -17,6 +17,7 @@
                         @csrf
                         <button type="submit" style="border:0; background:none; padding:0;"><i class="fa fa-user"></i> Logout</button>
                     </form>
+                    <a href="{{ route('RiwayatPesanan') }}" class="login-panel"><i class="fa fa-list"></i> Pesanan Saya</a>
                 @else
                     <a href="{{ route('Login') }}" class="login-panel"><i class="fa fa-user"></i>Login</a>
                 @endauth
@@ -51,10 +52,10 @@
                 <div class="col-lg-7 col-md-7">
                     <div class="advanced-search">
                         <button type="button" class="category-btn">All Catagory</button>
-                        <div class="input-group">
-                            <input type="text" placeholder="Cari produk gadget...">
-                            <button type="button"><i class="ti-search"></i></button>
-                        </div>
+                         <form action="{{ route('Product') }}" method="GET" class="input-group">
+                            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari produk gadget...">
+                            <button type="submit"><i class="ti-search"></i></button>
+                        </form>
                     </div>
                 </div>
                 <div class="col-lg-3 text-right col-md-3">
@@ -115,14 +116,14 @@
                     <i class="ti-menu"></i>
                     <span>Semua Kategori</span>
                     <ul class="depart-hover">
-                        <li class="active"><a href="{{ route('Product') }}">Smartphone</a></li>
-                        <li><a href="{{ route('Product') }}">Laptop & Komputer</a></li>
-                        <li><a href="{{ route('Product') }}">Tablet</a></li>
-                        <li><a href="{{ route('Product') }}">Smartwatch</a></li>
-                        <li><a href="{{ route('Product') }}">Audio & Headphone</a></li>
-                        <li><a href="{{ route('Product') }}">Aksesoris Gadget</a></li>
-                        <li><a href="{{ route('Product') }}">Kamera</a></li>
-                        <li><a href="{{ route('Product') }}">Gaming</a></li>
+                        <li class="active"><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop & Komputer</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Tablet']) }}">Tablet</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Smartwatch']) }}">Smartwatch</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Audio & Headphone']) }}">Audio & Headphone</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris Gadget</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Kamera']) }}">Kamera</a></li>
+                        <li><a href="{{ route('Product', ['kategori' => 'Gaming']) }}">Gaming</a></li>
                     </ul>
                 </div>
             </div>
@@ -131,9 +132,9 @@
                     <li class="active"><a href="{{ route('Home') }}">Home</a></li>
                     <li><a href="{{ route('Product') }}">Shop</a>
                         <ul class="dropdown">
-                            <li><a href="{{ route('Product') }}">Smartphone</a></li>
-                            <li><a href="{{ route('Product') }}">Laptop</a></li>
-                            <li><a href="{{ route('Product') }}">Aksesoris</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris</a></li>
                         </ul>
                     </li>
                     <li><a href="{{ route('Blog') }}">Blog</a></li>

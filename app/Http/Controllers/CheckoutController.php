@@ -89,4 +89,12 @@ class CheckoutController extends Controller
         return view('landing.pesanan', compact('order'));
     }
 
+    public function riwayat()
+    {
+        $orders = Order::where('user_id', Auth::id())->latest()->get();
+
+        return view('landing.pesanan-saya', compact('orders'));
+    }
+
+
 }

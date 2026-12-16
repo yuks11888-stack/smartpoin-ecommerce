@@ -33,37 +33,21 @@
                             <li><a href="{{ route('Product', ['kategori' => 'Gaming']) }}">Gaming</a></li>
                         </ul>
                     </div>
+                    <form id="form-filter" action="{{ route('Product') }}" method="GET">
+                        <input type="hidden" name="kategori" value="{{ request('kategori') }}">
+                        <input type="hidden" name="cari" value="{{ request('cari') }}">
                     <div class="filter-widget">
                         <h4 class="fw-title">Merek</h4>
                         <div class="fw-brand-check">
+                            @foreach (['Samsung', 'Apple', 'Xiaomi', 'ASUS'] as $merek)
                             <div class="bc-item">
-                                <label for="bc-calvin">
-                                    Samsung
-                                    <input type="checkbox" id="bc-calvin">
+                                <label for="bc-{{ $merek }}">
+                                    {{ $merek }}
+                                    <input type="checkbox" id="bc-{{ $merek }}" name="brand[]" value="{{ $merek }}" {{ in_array($merek, request('brand', [])) ? 'checked' : '' }}>
                                     <span class="checkmark"></span>
                                 </label>
                             </div>
-                            <div class="bc-item">
-                                <label for="bc-diesel">
-                                    Apple
-                                    <input type="checkbox" id="bc-diesel">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="bc-item">
-                                <label for="bc-polo">
-                                    Xiaomi
-                                    <input type="checkbox" id="bc-polo">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="bc-item">
-                                <label for="bc-tommy">
-                                    ASUS
-                                    <input type="checkbox" id="bc-tommy">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                     <div class="filter-widget">
@@ -71,19 +55,20 @@
                         <div class="filter-range-wrap">
                             <div class="range-slider">
                                 <div class="price-input">
-                                    <input type="text" id="minamount">
-                                    <input type="text" id="maxamount">
+                                    <input type="text" id="minamount" name="min">
+                                    <input type="text" id="maxamount" name="max">
                                 </div>
                             </div>
                             <div class="price-range ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content"
-                                data-min="500000" data-max="30000000">
+                                data-min="0" data-max="50000000">
                                 <div class="ui-slider-range ui-corner-all ui-widget-header"></div>
                                 <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
                                 <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
                             </div>
                         </div>
-                        <a href="{{ route('Product') }}" class="filter-btn">Filter</a>
+                        <button type="submit" class="filter-btn" style="border:none;">Filter</button>
                     </div>
+                </form>
                     <div class="filter-widget">
                         <h4 class="fw-title">Warna</h4>
                         <div class="fw-color-choose">
@@ -137,13 +122,13 @@
                     <div class="filter-widget">
                         <h4 class="fw-title">Tags</h4>
                         <div class="fw-tags">
-                            <a href="{{ route('Product') }}">Smartphone</a>
-                            <a href="{{ route('Product') }}">Laptop</a>
-                            <a href="{{ route('Product') }}">Tablet</a>
-                            <a href="{{ route('Product') }}">Smartwatch</a>
-                            <a href="{{ route('Product') }}">Headphone</a>
-                            <a href="{{ route('Product') }}">Powerbank</a>
-                            <a href="{{ route('Product') }}">Charger</a>
+                            <a href="{{ route('Product', ['cari' => 'Smartphone']) }}">Smartphone</a>
+                            <a href="{{ route('Product', ['cari' => 'Laptop']) }}">Laptop</a>
+                            <a href="{{ route('Product', ['cari' => 'Tablet']) }}">Tablet</a>
+                            <a href="{{ route('Product', ['cari' => 'Smartwatch']) }}">Smartwatch</a>
+                            <a href="{{ route('Product', ['cari' => 'Headphone']) }}">Headphone</a>
+                            <a href="{{ route('Product', ['cari' => 'Powerbank']) }}">Powerbank</a>
+                            <a href="{{ route('Product', ['cari' => 'Charger']) }}">Charger</a>
                         </div>
                     </div>
                 </div>
@@ -152,10 +137,12 @@
                         <div class="row">
                             <div class="col-lg-7 col-md-7">
                                 <div class="select-option">
-                                    <select class="sorting">
+                                    <select class="sorting" name="urut" form="form-filter" onchange="this.form.submit()">
                                         <option value="">Urutkan Produk</option>
+                                        <option value="termurah" {{ request('urut') == 'termurah' ? 'selected' : '' }}>Harga Termurah</option>
+                                        <option value="termahal" {{ request('urut') == 'termahal' ? 'selected' : '' }}>Harga Termahal</option>
                                     </select>
-                                    <select class="p-show">
+                                    
                                         <option value="">Tampilkan:</option>
                                     </select>
                                 </div>
@@ -195,7 +182,7 @@
                             </div>
                             @endforeach
                     </div>
-                    <div class="loading-more">
+                    
                         <i class="icon_loading"></i>
                         <a href="{{ route('Product') }}">
                             Muat Produk Lainnya

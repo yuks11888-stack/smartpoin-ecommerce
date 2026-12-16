@@ -34,11 +34,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('Checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('CheckoutStore');
     Route::get('/pesanan/{id}', [CheckoutController::class, 'pesanan'])->name('Pesanan');
+    Route::get('/pesanan-saya', [CheckoutController::class, 'riwayat'])->name('RiwayatPesanan');
 });
 
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
 Route::get('/blog-details', [BlogDetailsController::class, 'index'])->name('BlogDetails');
 Route::get('/contact', [ContactController::class, 'index'])->name('Contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('ContactStore');
 Route::get('/faq', [FaqController::class, 'index'])->name('FAQ');
 
 Route::get('/login', [LoginController::class, 'index'])->name('Login');
@@ -64,6 +66,7 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-blogs/create', [AdminBlogController::class, 'create'])->name('AdminBlogsCreate');
     Route::get('/admin-blogs/{id}/edit', [AdminBlogController::class, 'edit'])->name('AdminBlogsEdit');
     Route::get('/admin-contacts', [AdminContactController::class, 'index'])->name('AdminContacts');
+    Route::get('/admin-contacts/{id}/delete', [AdminContactController::class, 'destroy'])->name('AdminContactsDelete');
     Route::get('/admin-faqs', [AdminFaqController::class, 'index'])->name('AdminFaqs');
     Route::get('/admin-profile', [AdminProfileController::class, 'index'])->name('AdminProfile');
 });
