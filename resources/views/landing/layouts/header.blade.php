@@ -13,9 +13,9 @@
             </div>
             <div class="ht-right">
                 @auth
-                    <form action="{{ route('Logout') }}" method="POST" class="login-panel">
+                    <a href="#" class="login-panel" onclick="event.preventDefault(); document.getElementById('form-logout').submit();"><i class="fa fa-user"></i> Logout</a>
+                    <form id="form-logout" action="{{ route('Logout') }}" method="POST" hidden>
                         @csrf
-                        <button type="submit" style="border:0; background:none; padding:0;"><i class="fa fa-user"></i> Logout</button>
                     </form>
                     <a href="{{ route('RiwayatOrder') }}" class="login-panel"><i class="fa fa-list"></i> Pesanan Saya</a>
                     <a href="{{ route('Profil') }}" class="login-panel"><i class="fa fa-user"></i> Profil</a>

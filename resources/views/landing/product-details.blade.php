@@ -1,11 +1,5 @@
 @extends('landing.layouts.app')
 @section('content')
-<style>
-    .product-details .pd-size-choose { margin-bottom: 20px; }
-    .product-details .pd-size-choose h6 { margin-bottom: 8px; }
-    .product-details .pd-size-choose .sc-item { margin-right: 8px; margin-bottom: 8px; }
-    .product-details .pd-size-choose .sc-item label { width: auto; padding: 0 16px; }
-</style>
 <section class="product-shop spad page-details">
         <div class="container">
             @if (session('error'))
@@ -43,32 +37,32 @@
                         @if ($product->stok > 0)
                         <form action="{{ route('KeranjangTambah', $product->id) }}" method="GET">
                             @if (count($product->daftarWarna()) > 0)
-                            <div class="pd-size-choose">
-                                <h6>Warna</h6>
-                                @foreach ($product->daftarWarna() as $warna)
-                                <div class="sc-item">
-                                    <input type="radio" id="warna-{{ $loop->index }}" name="warna" value="{{ $warna }}" {{ $loop->first ? 'required' : '' }}>
-                                    <label for="warna-{{ $loop->index }}">{{ $warna }}</label>
-                                </div>
-                                @endforeach
+                            <div class="form-group">
+                                <label for="warna">Warna</label>
+                                <select name="warna" id="warna" class="form-control" required>
+                                    <option value="">Pilih warna</option>
+                                    @foreach ($product->daftarWarna() as $warna)
+                                    <option value="{{ $warna }}">{{ $warna }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             @endif
                             @if (count($product->daftarVarian()) > 0)
-                            <div class="pd-size-choose">
-                                <h6>RAM / Penyimpanan</h6>
-                                @foreach ($product->daftarVarian() as $varian)
-                                <div class="sc-item">
-                                    <input type="radio" id="varian-{{ $loop->index }}" name="varian" value="{{ $varian }}" {{ $loop->first ? 'required' : '' }}>
-                                    <label for="varian-{{ $loop->index }}">{{ $varian }}</label>
-                                </div>
-                                @endforeach
+                            <div class="form-group">
+                                <label for="varian">RAM / Penyimpanan</label>
+                                <select name="varian" id="varian" class="form-control" required>
+                                    <option value="">Pilih RAM / penyimpanan</option>
+                                    @foreach ($product->daftarVarian() as $varian)
+                                    <option value="{{ $varian }}">{{ $varian }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             @endif
                             <div class="quantity">
                                 <div class="pro-qty">
                                     <input type="text" name="jumlah" value="1" data-max="{{ $product->stok }}">
                                 </div>
-                                <button type="submit" class="primary-btn pd-cart" style="border:none;">Tambah ke Keranjang</button>
+                                <a href="#" class="primary-btn pd-cart" onclick="this.closest('form').requestSubmit(); return false;">Tambah ke Keranjang</a>
                             </div>
                         </form>
                         @endif
@@ -233,4 +227,16 @@
         </div>
     </div>
     <!-- Partner Logo Section End -->
+
+<script>
+    // jumlah beli tidak boleh lebih dari stok
+    window.addEventListener('load', function () {
+        $('.pro-qty .qtybtn').on('click', function () {
+            var input = $(this).parent().find('input');
+            if (input.data('max') && input.val() > input.data('max')) {
+                input.val(input.data('max'));
+            }
+        });
+    });
+</script>
 @endsection
