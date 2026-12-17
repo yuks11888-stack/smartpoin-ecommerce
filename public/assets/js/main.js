@@ -199,8 +199,13 @@
     /*-------------------
 		Radio Btn
 	--------------------- */
-    $(".fw-size-choose .sc-item label, .pd-size-choose .sc-item label").on('click', function () {
-        $(".fw-size-choose .sc-item label, .pd-size-choose .sc-item label").removeClass('active');
+    $(".fw-size-choose .sc-item label").on('click', function () {
+        $(".fw-size-choose .sc-item label").removeClass('active');
+        $(this).addClass('active');
+    });
+    // pilihan produk (warna, RAM): tiap kelompok punya pilihan aktif sendiri
+    $(".pd-size-choose .sc-item label").on('click', function () {
+        $(this).closest('.pd-size-choose').find('label').removeClass('active');
         $(this).addClass('active');
     });
     
@@ -236,6 +241,11 @@
 		var oldValue = $button.parent().find('input').val();
 		if ($button.hasClass('inc')) {
 			var newVal = parseFloat(oldValue) + 1;
+			// tidak boleh lebih dari stok (kalau input punya data-max)
+			var maks = $button.parent().find('input').data('max');
+			if (maks && newVal > maks) {
+				newVal = maks;
+			}
 		} else {
 			// Don't allow decrementing below zero
 			if (oldValue > 0) {

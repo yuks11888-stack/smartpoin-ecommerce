@@ -24,6 +24,9 @@
                     @if (session('sukses'))
                         <div class="alert alert-success">{{ session('sukses') }}</div>
                     @endif
+                    @if (session('error'))
+                        <div class="alert alert-danger">{{ session('error') }}</div>
+                    @endif
                     <form id="form-keranjang" action="{{ route('KeranjangUpdate') }}" method="POST">
                     @csrf
                     <div class="cart-table">
@@ -44,6 +47,9 @@
                                     <td class="cart-pic first-row"><img src="{{ asset('storage/produk/' . $item['gambar']) }}" width="150" alt=""></td>
                                     <td class="cart-title first-row">
                                         <h5>{{ $item['nama'] }}</h5>
+                                        @if (!empty($item['warna']) || !empty($item['varian']))
+                                            <small>{{ $item['warna'] ?? '' }} {{ !empty($item['warna']) && !empty($item['varian']) ? '/' : '' }} {{ $item['varian'] ?? '' }}</small>
+                                        @endif
                                     </td>
                                     <td class="p-price first-row">Rp{{ number_format($item['harga'], 0, ',', '.') }}</td>
                                     <td class="qua-col first-row">

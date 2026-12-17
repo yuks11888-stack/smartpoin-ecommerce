@@ -57,6 +57,8 @@ class AdminProductController extends Controller
             'vendor'    => $request->vendor,
             'brand'     => $request->brand,
             'sku'       => $request->sku,
+            'warna'     => $request->warna,
+            'varian'    => $request->varian,
         ]);
 
         return redirect()->route('AdminProducts')->with(['sukses' => 'Data Berhasil Ditambahkan']);
@@ -114,6 +116,8 @@ class AdminProductController extends Controller
                 'vendor'    => $request->vendor,
                 'brand'     => $request->brand,
                 'sku'       => $request->sku,
+                'warna'     => $request->warna,
+                'varian'    => $request->varian,
             ]);
         } else {
             $product->update([
@@ -126,6 +130,8 @@ class AdminProductController extends Controller
                 'vendor'    => $request->vendor,
                 'brand'     => $request->brand,
                 'sku'       => $request->sku,
+                'warna'     => $request->warna,
+                'varian'    => $request->varian,
             ]);
         }
 

@@ -291,69 +291,29 @@
                 </div>
             </div>
             <div class="row">
+                @foreach ($blogTerbaru as $blog)
                 <div class="col-lg-4 col-md-6">
                     <div class="single-latest-blog">
-                        <img src="{{ asset('assets/img/latest-1.jpg') }}" alt="">
+                        <img src="{{ asset('storage/blog/' . $blog->gambar) }}" alt="">
                         <div class="latest-text">
                             <div class="tag-list">
                                 <div class="tag-item">
                                     <i class="fa fa-calendar-o"></i>
-                                    20 Nov 2026
+                                    {{ $blog->created_at->format('d M Y') }}
                                 </div>
                                 <div class="tag-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    5
+                                    <i class="fa fa-tag"></i>
+                                    {{ $blog->kategori }}
                                 </div>
                             </div>
-                            <a href="{{ route('BlogDetails') }}">
-                                <h4>Tips Memilih Smartphone untuk Kebutuhan Sehari-hari</h4>
+                            <a href="{{ route('BlogDetails', $blog->id) }}">
+                                <h4>{{ $blog->judul }}</h4>
                             </a>
-                            <p>Kenali kapasitas baterai, kualitas kamera, performa, dan penyimpanan sebelum memilih smartphone yang sesuai dengan kebutuhanmu.</p>
+                            <p>{{ \Illuminate\Support\Str::limit($blog->isi, 120) }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="single-latest-blog">
-                        <img src="{{ asset('assets/img/latest-2.jpg') }}" alt="">
-                        <div class="latest-text">
-                            <div class="tag-list">
-                                <div class="tag-item">
-                                    <i class="fa fa-calendar-o"></i>
-                                    20 Nov 2026
-                                </div>
-                                <div class="tag-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    5
-                                </div>
-                            </div>
-                            <a href="{{ route('BlogDetails') }}">
-                                <h4>Rekomendasi Laptop untuk Kuliah dan Pekerjaan</h4>
-                            </a>
-                            <p>Pilih laptop dengan spesifikasi yang sesuai agar aktivitas belajar, bekerja, dan menjalankan berbagai aplikasi menjadi lebih nyaman.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="single-latest-blog">
-                        <img src="{{ asset('assets/img/latest-3.jpg') }}" alt="">
-                        <div class="latest-text">
-                            <div class="tag-list">
-                                <div class="tag-item">
-                                    <i class="fa fa-calendar-o"></i>
-                                    20 Nov 2026
-                                </div>
-                                <div class="tag-item">
-                                    <i class="fa fa-comment-o"></i>
-                                    5
-                                </div>
-                            </div>
-                            <a href="{{ route('BlogDetails') }}">
-                                <h4>Aksesori Gadget untuk Menunjang Produktivitas</h4>
-                            </a>
-                            <p>Headphone, mouse wireless, dan aksesori lainnya dapat membantu membuat aktivitas bekerja maupun menikmati hiburan lebih praktis.</p>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
             <div class="benefit-items">
                 <div class="row">

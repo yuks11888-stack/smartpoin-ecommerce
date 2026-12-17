@@ -11,6 +11,8 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'product_id',
+        'warna',
+        'varian',
         'jumlah',
         'harga',
         'subtotal',

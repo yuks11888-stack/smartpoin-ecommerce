@@ -387,7 +387,28 @@ class ProductSeeder extends Seeder
             ],
         ];
 
+        // contoh pilihan warna dan varian per kategori, bisa diubah lewat Edit Produk di admin.
+        // kategori yang tidak ada di sini (headset, casing, kamera, dll) tidak punya pilihan.
+        $pilihan = [
+            'Smartphone' => [
+                'warna'  => 'Hitam, Putih, Biru',
+                'varian' => '8GB/128GB, 8GB/256GB, 12GB/256GB',
+            ],
+            'Laptop & Komputer' => [
+                'warna'  => 'Silver, Hitam',
+                'varian' => '8GB/512GB, 16GB/512GB, 16GB/1TB',
+            ],
+            'Tablet' => [
+                'warna'  => 'Abu-abu, Silver',
+                'varian' => '8GB/128GB, 8GB/256GB',
+            ],
+            'Smartwatch' => [
+                'warna' => 'Hitam, Silver',
+            ],
+        ];
+
         foreach ($produk as $data) {
+            $data = array_merge($pilihan[$data['kategori']] ?? [], $data);
             Product::create($data);
         }
     }

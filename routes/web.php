@@ -49,7 +49,7 @@ Route::middleware('auth')->group(function () {
 Route::post('/payment/notifikasi', [PaymentController::class, 'notifikasiPembayaran'])->name('PaymentNotifikasi');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
-Route::get('/blog-details', [BlogDetailsController::class, 'index'])->name('BlogDetails');
+Route::get('/blog-details/{id}', [BlogDetailsController::class, 'index'])->name('BlogDetails');
 Route::get('/contact', [ContactController::class, 'index'])->name('Contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('ContactStore');
 Route::get('/faq', [FaqController::class, 'index'])->name('FAQ');
@@ -82,7 +82,10 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-customers/{id}/delete', [AdminCustomerController::class, 'destroy'])->name('AdminCustomersDelete');
     Route::get('/admin-blogs', [AdminBlogController::class, 'index'])->name('AdminBlogs');
     Route::get('/admin-blogs/create', [AdminBlogController::class, 'create'])->name('AdminBlogsCreate');
+    Route::post('/admin-blogs', [AdminBlogController::class, 'store'])->name('AdminBlogsStore');
     Route::get('/admin-blogs/{id}/edit', [AdminBlogController::class, 'edit'])->name('AdminBlogsEdit');
+    Route::post('/admin-blogs/{id}', [AdminBlogController::class, 'update'])->name('AdminBlogsUpdate');
+    Route::get('/admin-blogs/{id}/delete', [AdminBlogController::class, 'destroy'])->name('AdminBlogsDelete');
     Route::get('/admin-contacts', [AdminContactController::class, 'index'])->name('AdminContacts');
     Route::get('/admin-contacts/{id}/delete', [AdminContactController::class, 'destroy'])->name('AdminContactsDelete');
     Route::get('/admin-faqs', [AdminFaqController::class, 'index'])->name('AdminFaqs');

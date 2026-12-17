@@ -1,7 +1,17 @@
 @extends('landing.layouts.app')
 @section('content')
+<style>
+    /* label pilihan warna / RAM dibuat selebar tulisannya */
+    .product-details .pd-size-choose { margin-bottom: 20px; }
+    .product-details .pd-size-choose h6 { margin-bottom: 8px; }
+    .product-details .pd-size-choose .sc-item { margin-right: 8px; margin-bottom: 8px; }
+    .product-details .pd-size-choose .sc-item label { width: auto; padding: 0 16px; }
+</style>
 <section class="product-shop spad page-details">
         <div class="container">
+            @if (session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
             <div class="row">
                 <div class="col-lg-5">
                     <div class="product-pic-zoom">
@@ -33,9 +43,31 @@
                         </p>
                         @if ($product->stok > 0)
                         <form action="{{ route('KeranjangTambah', $product->id) }}" method="GET">
+                            @if (count($product->daftarWarna()) > 0)
+                            <div class="pd-size-choose">
+                                <h6>Warna</h6>
+                                @foreach ($product->daftarWarna() as $warna)
+                                <div class="sc-item">
+                                    <input type="radio" id="warna-{{ $loop->index }}" name="warna" value="{{ $warna }}" {{ $loop->first ? 'required' : '' }}>
+                                    <label for="warna-{{ $loop->index }}">{{ $warna }}</label>
+                                </div>
+                                @endforeach
+                            </div>
+                            @endif
+                            @if (count($product->daftarVarian()) > 0)
+                            <div class="pd-size-choose">
+                                <h6>RAM / Penyimpanan</h6>
+                                @foreach ($product->daftarVarian() as $varian)
+                                <div class="sc-item">
+                                    <input type="radio" id="varian-{{ $loop->index }}" name="varian" value="{{ $varian }}" {{ $loop->first ? 'required' : '' }}>
+                                    <label for="varian-{{ $loop->index }}">{{ $varian }}</label>
+                                </div>
+                                @endforeach
+                            </div>
+                            @endif
                             <div class="quantity">
                                 <div class="pro-qty">
-                                    <input type="text" name="jumlah" value="1">
+                                    <input type="text" name="jumlah" value="1" data-max="{{ $product->stok }}">
                                 </div>
                                 <button type="submit" class="primary-btn pd-cart" style="border:none;">Tambah ke Keranjang</button>
                             </div>
@@ -87,6 +119,18 @@
                                                 <td class="p-catagory">Brand</td>
                                                 <td>{{ $product->brand ?: '-' }}</td>
                                             </tr>
+                                            @if ($product->warna)
+                                            <tr>
+                                                <td class="p-catagory">Warna</td>
+                                                <td>{{ $product->warna }}</td>
+                                            </tr>
+                                            @endif
+                                            @if ($product->varian)
+                                            <tr>
+                                                <td class="p-catagory">RAM / Penyimpanan</td>
+                                                <td>{{ $product->varian }}</td>
+                                            </tr>
+                                            @endif
                                             <tr>
                                                 <td class="p-catagory">Vendor</td>
                                                 <td>{{ $product->vendor ?: '-' }}</td>

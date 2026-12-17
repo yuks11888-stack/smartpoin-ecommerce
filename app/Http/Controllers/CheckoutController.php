@@ -16,8 +16,8 @@ class CheckoutController extends Controller
         $keranjang = session()->get('keranjang', []);
         $subtotal = 0;
 
-        foreach ($keranjang as $id => $item) {
-            $product = Product::find($id);
+        foreach ($keranjang as $item) {
+            $product = Product::find($item['product_id']);
             $subtotal += $product ? $product->harga * $item['jumlah'] : 0;
         }
 
@@ -39,7 +39,7 @@ class CheckoutController extends Controller
             'email' => 'required|email|max:255',
             'nomor_telepon' => 'required|string|max:20',
             'buat_akun' => 'nullable|boolean',
-            'metode_pembayaran' => 'required|in:gopay,dana,ovo,shopeepay,other_qris,bca_va,bni_va,bri_va,echannel,seabank_va',
+            'metode_pembayaran' => 'required|in:gopay,dana,shopeepay,other_qris,bca_va,bni_va,bri_va,echannel',
         ]);
 
         $keranjang = session()->get('keranjang', []);
@@ -52,8 +52,22 @@ class CheckoutController extends Controller
         $detailPesanan = [];
         $subtotal = 0;
 
-        foreach ($keranjang as $id => $item) {
-            $product = Product::findOrFail($id);
+        // jumlah per produk (satu produk bisa muncul di beberapa baris karena warna/varian beda)
+        $jumlahPerProduk = [];
+        foreach ($keranjang as $item) {
+            $jumlahPerProduk[$item['product_id']] = ($jumlahPerProduk[$item['product_id']] ?? 0) + (int) $item['jumlah'];
+        }
+
+        foreach ($jumlahPerProduk as $productId => $jumlahMinta) {
+            $stok = Product::findOrFail($productId);
+            if ($jumlahMinta > $stok->stok) {
+                return redirect()->route('ShoppingCart')
+                    ->with('error', 'Stok ' . $stok->nama . ' tinggal ' . $stok->stok . ' unit. Kurangi jumlahnya di keranjang.');
+            }
+        }
+
+        foreach ($keranjang as $item) {
+            $product = Product::findOrFail($item['product_id']);
             $jumlah = max(1, (int) $item['jumlah']);
             $harga = $product->harga;
             $totalItem = $harga * $jumlah;
@@ -62,6 +76,8 @@ class CheckoutController extends Controller
 
             $detailPesanan[] = [
                 'product_id' => $product->id,
+                'warna' => $item['warna'] ?? null,
+                'varian' => $item['varian'] ?? null,
                 'jumlah' => $jumlah,
                 'harga' => $harga,
                 'subtotal' => $totalItem,
@@ -91,6 +107,8 @@ class CheckoutController extends Controller
                 OrderItem::create([
                     'order_id' => $order->id,
                     'product_id' => $item['product_id'],
+                    'warna' => $item['warna'],
+                    'varian' => $item['varian'],
                     'jumlah' => $item['jumlah'],
                     'harga' => $item['harga'],
                     'subtotal' => $item['subtotal'],

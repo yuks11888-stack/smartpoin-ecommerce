@@ -168,6 +168,9 @@
                                 @forelse ($keranjang as $id => $item)
                                 <li class="fw-normal">
                                     {{ $item['nama'] }} x {{ $item['jumlah'] }}
+                                    @if (!empty($item['warna']) || !empty($item['varian']))
+                                        <br><small>{{ $item['warna'] ?? '' }} {{ !empty($item['warna']) && !empty($item['varian']) ? '/' : '' }} {{ $item['varian'] ?? '' }}</small>
+                                    @endif
                                     <span>Rp {{ number_format($item['harga'] * $item['jumlah'], 0, ',', '.') }}</span>
                                 </li>
                                 @empty
@@ -195,15 +198,6 @@
                                         DANA
                                         <input type="radio" id="pay-dana" name="metode_pembayaran" value="dana"
                                             {{ old('metode_pembayaran') == 'dana' ? 'checked' : '' }}>
-                                        <span class="checkmark"></span>
-                                    </label>
-                                </div>
-
-                                <div class="pc-item">
-                                    <label for="pay-ovo">
-                                        OVO
-                                        <input type="radio" id="pay-ovo" name="metode_pembayaran" value="ovo"
-                                            {{ old('metode_pembayaran') == 'ovo' ? 'checked' : '' }}>
                                         <span class="checkmark"></span>
                                     </label>
                                 </div>
@@ -262,15 +256,6 @@
                                         Mandiri Bill Payment
                                         <input type="radio" id="pay-mandiri" name="metode_pembayaran" value="echannel"
                                             {{ old('metode_pembayaran') == 'echannel' ? 'checked' : '' }}>
-                                        <span class="checkmark"></span>
-                                    </label>
-                                </div>
-
-                                <div class="pc-item">
-                                    <label for="pay-seabank">
-                                        SeaBank Virtual Account
-                                        <input type="radio" id="pay-seabank" name="metode_pembayaran" value="seabank_va"
-                                            {{ old('metode_pembayaran') == 'seabank_va' ? 'checked' : '' }}>
                                         <span class="checkmark"></span>
                                     </label>
                                 </div>

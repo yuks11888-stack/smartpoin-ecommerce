@@ -40,6 +40,17 @@
                   </ul>
                 </li>
                 <li>
+                  <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon"><span class="material-symbols-outlined">article</span>
+                    </div>
+                    <div class="menu-title">Blog</div>
+                  </a>
+                  <ul>
+                    <li><a href="{{ route('AdminBlogsCreate') }}"><span class="material-symbols-outlined">arrow_right</span>Tambah Blog</a></li>
+                    <li><a href="{{ route('AdminBlogs') }}"><span class="material-symbols-outlined">arrow_right</span>Daftar Blog</a></li>
+                  </ul>
+                </li>
+                <li>
                   <a href="{{ route('Home') }}">
                     <div class="parent-icon"><span class="material-symbols-outlined">shop</span>
                     </div>

@@ -96,11 +96,14 @@
 					    <div class="d-flex align-items-center gap-3">
 						   <div class="product-box">
                             @if ($item->product && $item->product->gambar)
-                                <img src="{{ asset('storage/' . $item->product->gambar) }}" alt="">
+                                <img src="{{ asset('storage/produk/' . $item->product->gambar) }}" alt="">
                             @endif
                             </div>
 						   <div class="product-info">
 						    <p class="product-title mb-0">{{ $item->product->nama ?? 'Produk tidak tersedia' }}</p>
+						    @if ($item->warna || $item->varian)
+						    <p class="mb-0 product-category">Pilihan : {{ $item->warna }} {{ $item->warna && $item->varian ? '/' : '' }} {{ $item->varian }}</p>
+						    @endif
 						    <p class="mb-0 product-category">Category : {{ $item->product->kategori ?? '-' }}</p>
 						   </div>
 						 </div>

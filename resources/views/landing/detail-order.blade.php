@@ -89,6 +89,9 @@
                             <li class="fw-normal">
                                 {{ $item->product->nama ?? 'Produk tidak tersedia' }}
                                 x {{ $item->jumlah }}
+                                @if ($item->warna || $item->varian)
+                                    <br><small>{{ $item->warna }} {{ $item->warna && $item->varian ? '/' : '' }} {{ $item->varian }}</small>
+                                @endif
                                 <span>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</span>
                             </li>
                             @endforeach

@@ -27,14 +27,12 @@
                     $daftarMetode = [
                     'gopay' => 'GoPay',
                     'dana' => 'DANA',
-                    'ovo' => 'OVO',
                     'shopeepay' => 'ShopeePay',
                     'other_qris' => 'QRIS',
                     'bca_va' => 'BCA Virtual Account',
                     'bni_va' => 'BNI Virtual Account',
                     'bri_va' => 'BRI Virtual Account',
                     'echannel' => 'Mandiri Bill Payment',
-                    'seabank_va' => 'SeaBank Virtual Account',
                     'ewallet_qris' => 'QRIS',
                     ];
 
@@ -77,6 +75,9 @@
                             <li class="fw-normal">
                                 {{ $item->product?->nama ?? $item->product?->nama_produk ?? 'Produk' }}
                                 x {{ $item->jumlah }}
+                                @if ($item->warna || $item->varian)
+                                    <br><small>{{ $item->warna }} {{ $item->warna && $item->varian ? '/' : '' }} {{ $item->varian }}</small>
+                                @endif
                                 <span>
                                     Rp {{ number_format($item->subtotal, 0, ',', '.') }}
                                 </span>
@@ -140,9 +141,14 @@
 
                             @else
                             <div class="alert alert-warning">
-                                Pembayaran berstatus {{ $payment->status }}.
-                                Silakan hubungi admin jika membutuhkan bantuan.
+                                @if (in_array($order->status_pembayaran, ['Kedaluwarsa', 'Dibatalkan', 'Ditolak']))
+                                    Pembayaran pesanan ini {{ strtolower($order->status_pembayaran) }}.
+                                    Silakan pilih produknya lagi dan lakukan checkout ulang.
+                                @else
+                                    Pembayaran berstatus {{ $order->status_pembayaran }}.
+                                @endif
                             </div>
+                            <a href="{{ route('Product') }}" class="site-btn">Belanja Lagi</a>
                             @endif
 
                             <p class="text-muted mt-3">

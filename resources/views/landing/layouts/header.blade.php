@@ -84,6 +84,9 @@
                                                     <div class="product-selected">
                                                         <p>Rp{{ number_format($item['harga'], 0, ',', '.') }} x {{ $item['jumlah'] }}</p>
                                                         <h6>{{ $item['nama'] }}</h6>
+                                                        @if (!empty($item['warna']) || !empty($item['varian']))
+                                                            <small>{{ $item['warna'] ?? '' }} {{ !empty($item['warna']) && !empty($item['varian']) ? '/' : '' }} {{ $item['varian'] ?? '' }}</small>
+                                                        @endif
                                                     </div>
                                                 </td>
                                                 <td class="si-close">

@@ -57,12 +57,17 @@ class PaymentController extends Controller
                 ->latest()
                 ->first();
 
-            if (
-                !$payment ||
-                empty($payment->snap_token) ||
-                in_array($payment->status, ['Kedaluwarsa', 'Dibatalkan', 'Ditolak'])
-            ) {
+            // token pembayaran baru hanya dibuat untuk pesanan yang masih menunggu bayar.
+            // pesanan yang sudah kedaluwarsa/dibatalkan tidak dibuatkan token lagi karena
+            // Midtrans menolak nomor pesanan yang sama dipakai dua kali, jadi pembeli
+            // diarahkan checkout ulang (lihat pesan di halaman pembayaran).
+            if ($order->status_pembayaran == 'Pending' && (!$payment || empty($payment->snap_token))) {
                 $payment = $this->createSnap($order);
+            }
+
+            if (!$payment) {
+                return redirect()->route('RiwayatOrder')
+                    ->with('error', 'Data pembayaran untuk pesanan ini tidak ditemukan.');
             }
 
             $order->load('orderItems.product');
@@ -235,6 +240,15 @@ class PaymentController extends Controller
                     ? ($payment->paid_at ?? now())
                     : $payment->paid_at,
             ]);
+
+            // kunci baris pesanan supaya notifikasi dan cek status yang datang bersamaan
+            // tidak sama-sama mengurangi stok
+            $orderTerkunci = Order::with('orderItems')->lockForUpdate()->find($order->id);
+            $sudahLunas = $orderTerkunci->status_pembayaran == 'Berhasil';
+
+            if ($statusPembayaran == 'Berhasil' && !$sudahLunas) {
+                $orderTerkunci->kurangiStok();
+            }
 
             $order->update([
                 'status_pembayaran' => $statusPembayaran,

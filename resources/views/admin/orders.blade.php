@@ -1,6 +1,9 @@
 @extends('admin.layouts.app')
 @section('content')
 <main>
+  @if (session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+  @endif
   <!--breadcrumb-->
   <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
     <div class="breadcrumb-title pe-3">eCommerce</div>
