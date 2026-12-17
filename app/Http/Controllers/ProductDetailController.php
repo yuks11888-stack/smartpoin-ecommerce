@@ -10,6 +10,11 @@ class ProductDetailController extends Controller
      public function index($id)
     {
         $product = Product::findOrFail($id);
-        return view('landing.product-details', compact('product'));
+        $terkait = Product::where('kategori', $product->kategori)
+                    ->where('id', '!=', $product->id)
+                    ->take(4)
+                    ->get();
+
+        return view('landing.product-details', compact('product', 'terkait'));
     }
 }

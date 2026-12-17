@@ -16,6 +16,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AdminCustomerController;
 use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminContactController;
@@ -35,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('CheckoutStore');
     Route::get('/pesanan/{id}', [CheckoutController::class, 'pesanan'])->name('Pesanan');
     Route::get('/pesanan-saya', [CheckoutController::class, 'riwayat'])->name('RiwayatPesanan');
+    Route::get('/profil', [ProfilController::class, 'index'])->name('Profil');
+    Route::post('/profil', [ProfilController::class, 'update'])->name('ProfilUpdate');
 });
 
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
@@ -60,8 +63,10 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-products/{id}/delete', [AdminProductController::class, 'destroy'])->name('AdminProductsDelete');
     Route::get('/admin-orders', [AdminOrderController::class, 'index'])->name('AdminOrders');
     Route::get('/admin-orders/{id}', [AdminOrderController::class, 'show'])->name('AdminOrdersShow');
+    Route::post('/admin-orders/{id}', [AdminOrderController::class, 'update'])->name('AdminOrdersUpdate');
     Route::get('/admin-customers', [AdminCustomerController::class, 'index'])->name('AdminCustomers');
     Route::get('/admin-customers/{id}', [AdminCustomerController::class, 'show'])->name('AdminCustomersShow');
+    Route::get('/admin-customers/{id}/delete', [AdminCustomerController::class, 'destroy'])->name('AdminCustomersDelete');
     Route::get('/admin-blogs', [AdminBlogController::class, 'index'])->name('AdminBlogs');
     Route::get('/admin-blogs/create', [AdminBlogController::class, 'create'])->name('AdminBlogsCreate');
     Route::get('/admin-blogs/{id}/edit', [AdminBlogController::class, 'edit'])->name('AdminBlogsEdit');

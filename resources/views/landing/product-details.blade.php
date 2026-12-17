@@ -7,122 +7,22 @@
                     <div class="filter-widget">
                         <h4 class="fw-title">Kategori</h4>
                         <ul class="filter-catagories">
-                            <li><a href="{{ route('Product') }}">Smartphone</a></li>
-                            <li><a href="{{ route('Product') }}">Laptop</a></li>
-                            <li><a href="{{ route('Product') }}">Aksesoris</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris</a></li>
                         </ul>
                     </div>
-                    <div class="filter-widget">
-                        <h4 class="fw-title">Brand</h4>
-                        <div class="fw-brand-check">
-                            <div class="bc-item">
-                                <label for="bc-calvin">
-                                    Samsung
-                                    <input type="checkbox" id="bc-calvin">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="bc-item">
-                                <label for="bc-diesel">
-                                    Xiaomi
-                                    <input type="checkbox" id="bc-diesel">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="bc-item">
-                                <label for="bc-polo">
-                                    Apple
-                                    <input type="checkbox" id="bc-polo">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="bc-item">
-                                <label for="bc-tommy">
-                                    ASUS
-                                    <input type="checkbox" id="bc-tommy">
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="filter-widget">
-                        <h4 class="fw-title">Harga</h4>
-                        <div class="filter-range-wrap">
-                            <div class="range-slider">
-                                <div class="price-input">
-                                    <input type="text" id="minamount">
-                                    <input type="text" id="maxamount">
-                                </div>
-                            </div>
-                            <div class="price-range ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content"
-                                data-min="33" data-max="98">
-                                <div class="ui-slider-range ui-corner-all ui-widget-header"></div>
-                                <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
-                                <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
-                            </div>
-                        </div>
-                        <a href="{{ route('Product') }}" class="filter-btn">Filter</a>
-                    </div>
-                    <div class="filter-widget">
-                        <h4 class="fw-title">Warna</h4>
-                        <div class="fw-color-choose">
-                            <div class="cs-item">
-                                <input type="radio" id="cs-black">
-                                <label class="cs-black" for="cs-black">Black</label>
-                            </div>
-                            <div class="cs-item">
-                                <input type="radio" id="cs-violet">
-                                <label class="cs-violet" for="cs-violet">Violet</label>
-                            </div>
-                            <div class="cs-item">
-                                <input type="radio" id="cs-blue">
-                                <label class="cs-blue" for="cs-blue">Blue</label>
-                            </div>
-                            <div class="cs-item">
-                                <input type="radio" id="cs-yellow">
-                                <label class="cs-yellow" for="cs-yellow">Silver</label>
-                            </div>
-                            <div class="cs-item">
-                                <input type="radio" id="cs-red">
-                                <label class="cs-red" for="cs-red">Red</label>
-                            </div>
-                            <div class="cs-item">
-                                <input type="radio" id="cs-green">
-                                <label class="cs-green" for="cs-green">Green</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="filter-widget">
-                        <h4 class="fw-title">Kapasitas</h4>
-                        <div class="fw-size-choose">
-                            <div class="sc-item">
-                                <input type="radio" id="s-size">
-                                <label for="s-size">64GB</label>
-                            </div>
-                            <div class="sc-item">
-                                <input type="radio" id="m-size">
-                                <label for="m-size">128GB</label>
-                            </div>
-                            <div class="sc-item">
-                                <input type="radio" id="l-size">
-                                <label for="l-size">256GB</label>
-                            </div>
-                            <div class="sc-item">
-                                <input type="radio" id="xs-size">
-                                <label for="xs-size">512GB</label>
-                            </div>
-                        </div>
-                    </div>
+                    
                     <div class="filter-widget">
                         <h4 class="fw-title">Tags</h4>
                         <div class="fw-tags">
-                            <a href="{{ route('Product') }}">Smartphone</a>
-                            <a href="{{ route('Product') }}">Laptop</a>
-                            <a href="{{ route('Product') }}">Tablet</a>
-                            <a href="{{ route('Product') }}">Headphone</a>
-                            <a href="{{ route('Product') }}">Smartwatch</a>
-                            <a href="{{ route('Product') }}">Powerbank</a>
-                            <a href="{{ route('Product') }}">Aksesoris</a>
+                            <a href="{{ route('Product', ['cari' => 'Smartphone']) }}">Smartphone</a>
+                            <a href="{{ route('Product', ['cari' => 'Laptop']) }}">Laptop</a>
+                            <a href="{{ route('Product', ['cari' => 'Tablet']) }}">Tablet</a>
+                            <a href="{{ route('Product', ['cari' => 'Headphone']) }}">Headphone</a>
+                            <a href="{{ route('Product', ['cari' => 'Smartwatch']) }}">Smartwatch</a>
+                            <a href="{{ route('Product', ['cari' => 'Powerbank']) }}">Powerbank</a>
+                            <a href="{{ route('Product', ['cari' => 'Aksesoris']) }}">Aksesoris</a>
                         </div>
                     </div>
                 </div>
@@ -211,8 +111,8 @@
                                     </div>
                                 </form>
                                 <ul class="pd-tags">
-                                    <li><span>KATEGORI</span>: Smartphone, Samsung, Gadget</li>
-                                    <li><span>TAGS</span>: Samsung, Galaxy A56, Smartphone 5G</li>
+                                    <li><span>KATEGORI</span>: {{ $product->kategori }}</li>
+                                    <li><span>TAGS</span>: {{ $product->tags }}</li>
                                 </ul>
                                 <div class="pd-share">
                                     <div class="p-code">Sku : SAM-A56-001</div>
@@ -401,104 +301,28 @@
                 </div>
             </div>
             <div class="row">
+                @foreach ($terkait as $item)
                 <div class="col-lg-3 col-sm-6">
                     <div class="product-item">
                         <div class="pi-pic">
-                            <img src="{{ asset('assets/img/products/women-1.jpg') }}" alt="">
-                            <div class="sale">Promo</div>
-                            <div class="icon">
-                                <i class="icon_heart_alt"></i>
-                            </div>
+                            <img src="{{ asset('storage/produk/' . $item->gambar) }}" alt="">
                             <ul>
-                                <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
+                                <li class="w-icon active"><a href="{{ route('KeranjangTambah', $item->id) }}"><i class="icon_bag_alt"></i></a></li>
+                                <li class="quick-view"><a href="{{ route('Productdetail', $item->id) }}">+ Lihat Detail</a></li>
                             </ul>
                         </div>
                         <div class="pi-text">
-                            <div class="catagory-name">Smartphone</div>
-                            <a href="{{ route('Productdetail',1) }}">
-                                <h5>Xiaomi Redmi Note 14</h5>
+                            <div class="catagory-name">{{ $item->kategori }}</div>
+                            <a href="{{ route('Productdetail', $item->id) }}">
+                                <h5>{{ $item->nama }}</h5>
                             </a>
                             <div class="product-price">
-                                Rp2.799.000
-                                <span>Rp3.199.000</span>
+                                Rp{{ number_format($item->harga, 0, ',', '.') }}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="product-item">
-                        <div class="pi-pic">
-                            <img src="{{ asset('assets/img/products/women-2.jpg') }}" alt="">
-                            <div class="icon">
-                                <i class="icon_heart_alt"></i>
-                            </div>
-                            <ul>
-                                <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail',1) }}">+ Lihat Detail</a></li>
-                                <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                            </ul>
-                        </div>
-                        <div class="pi-text">
-                            <div class="catagory-name">Audio</div>
-                            <a href="{{ route('Productdetail',1) }}">
-                                <h5>Apple AirPods 4</h5>
-                            </a>
-                            <div class="product-price">
-                                Rp2.499.000
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="product-item">
-                        <div class="pi-pic">
-                            <img src="{{ asset('assets/img/products/women-3.jpg') }}" alt="">
-                            <div class="icon">
-                                <i class="icon_heart_alt"></i>
-                            </div>
-                            <ul>
-                                <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                            </ul>
-                        </div>
-                        <div class="pi-text">
-                            <div class="catagory-name">Smartwatch</div>
-                            <a href="{{ route('Productdetail', 1) }}">
-                                <h5>Samsung Galaxy Watch 7</h5>
-                            </a>
-                            <div class="product-price">
-                                Rp3.499.000
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="product-item">
-                        <div class="pi-pic">
-                            <img src="{{ asset('assets/img/products/women-4.jpg') }}" alt="">
-                            <div class="icon">
-                                <i class="icon_heart_alt"></i>
-                            </div>
-                            <ul>
-                                <li class="w-icon active"><a href="{{ route('ShoppingCart') }}"><i class="icon_bag_alt"></i></a></li>
-                                <li class="quick-view"><a href="{{ route('Productdetail', 1) }}">+ Lihat Detail</a></li>
-                                <li class="w-icon"><a href="{{ route('Product') }}"><i class="fa fa-random"></i></a></li>
-                            </ul>
-                        </div>
-                        <div class="pi-text">
-                            <div class="catagory-name">Laptop</div>
-                            <a href="{{ route('Productdetail', 1) }}">
-                                <h5>ASUS Vivobook 14</h5>
-                            </a>
-                            <div class="product-price">
-                                Rp8.499.000
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </div>
