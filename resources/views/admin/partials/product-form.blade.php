@@ -1,5 +1,3 @@
-{{-- Isi form produk, dipakai bersama oleh halaman tambah dan edit produk.
-     $product berisi data produk saat edit, dan kosong saat tambah. --}}
 @php
     $product = $product ?? null;
 @endphp
