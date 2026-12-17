@@ -36,40 +36,78 @@
     </section>
     <!-- Hero Section End -->
 
-    <!-- Banner Section Begin -->
+<!-- Banner Section Begin -->
+    <style>
+        .kat-pill {
+            padding: 12px 36px;
+            background: var(--warna);
+            color: #ffffff !important;
+            border: 2px solid var(--warna);
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 999px;
+            text-decoration: none !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        .kat-pill:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+        .kat-pill:active {
+            transform: scale(0.95);
+            background: #ffffff;
+            color: var(--warna) !important;
+            box-shadow: none;
+        }
+    </style>
     <div class="banner-section spad">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-4">
-                    <div class="single-banner">
-                        <img src="{{ asset('assets/img/banner-1.png') }}" alt="">
-                        <div class="inner-text">
-                            <h4>Smartphone</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="single-banner">
-                        <img src="{{ asset('assets/img/banner-2.png') }}" alt="">
-                        <div class="inner-text">
-                            <h4>Laptop</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="single-banner">
-                        <img src="{{ asset('assets/img/banner-3.png') }}" alt="">
-                        <div class="inner-text">
-                            <h4>Aksesori</h4>
-                        </div>
-                    </div>
-                </div>
+            @php
+                $kategoriBanner = [
+                    'Smartphone'        => '#000000ff',
+                    'Laptop & Komputer' => '#000000ff',
+                    'Tablet'            => '#000000ff',
+                    'Smartwatch'        => '#000000ff',
+                    'Audio & Headphone' => '#000000ff',
+                    'Aksesoris Gadget'  => '#000000ff',
+                    'Kamera'            => '#000000ff',
+                    'Gaming'            => '#000000ff',
+                ];
+            @endphp
+            <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px;">
+                @foreach ($kategoriBanner as $nama => $warna)
+                    <a href="{{ route('Product', ['kategori' => $nama]) }}" class="kat-pill" style="--warna: {{ $warna }};">
+                        {{ $nama }}
+                    </a>
+                @endforeach
             </div>
         </div>
     </div>
     <!-- Banner Section End -->
 
     <!-- Women Banner Section Begin -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .filter-control ul li.judul-produk {
+            font-family: 'Poppins', 'Muli', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #171717;
+            cursor: default;
+            padding-bottom: 8px;
+        }
+        .filter-control ul li.judul-produk:before {
+            height: 4px;
+            bottom: 0;
+            width: 60%;
+            left: 20%;
+            background: #e7ab3c;
+            border-radius: 999px;
+            opacity: 1;
+        }
+    </style>
     <section class="women-banner spad">
         <div class="container-fluid">
             <div class="row">
@@ -82,10 +120,7 @@
                 <div class="col-lg-8 offset-lg-1">
                     <div class="filter-control">
                         <ul>
-                            <li class="active">Smartphone</li>
-                            <li>Audio</li>
-                            <li>Smartwatch</li>
-                            <li>Aksesori</li>
+                            <li class="active judul-produk">Produk Terbaru</li>
                         </ul>
                     </div>
                     <div class="product-slider owl-carousel">
@@ -125,11 +160,11 @@
         <div class="container">
             <div class="col-lg-6 text-center">
                 <div class="section-title">
-                    <h2>Promo Gadget Minggu Ini</h2>
-                    <p>Dapatkan penawaran spesial untuk berbagai gadget pilihan. Temukan smartphone, laptop, dan aksesori berkualitas dengan harga menarik.</p>
+                    <h2>⛄Promo Winter Sale Gadget</h2>
+                    <p>Dapatkan penawaran spesial untuk berbagai di Musim Dingin ini. Temukan smartphone, laptop, dan aksesori berkualitas dengan harga menarik.</p>
                     <div class="product-price">
-                        Rp5.499.000
-                        <span>/ Samsung Galaxy A56 5G</span>
+                        Rp8.499.000
+                        <span>/ ROG strix G18</span>
                     </div>
                 </div>
                 <div class="countdown-timer" id="countdown">
@@ -163,10 +198,7 @@
                 <div class="col-lg-8">
                     <div class="filter-control">
                         <ul>
-                            <li class="active">Smartphone</li>
-                            <li>Laptop</li>
-                            <li>Audio</li>
-                            <li>Aksesori</li>
+                           <li class="active judul-produk">Beli Sekarang!!</li>
                         </ul>
                     </div>
                     <div class="product-slider owl-carousel">
@@ -212,37 +244,37 @@
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-1.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-2.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-3.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-4.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-5.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
         <div class="insta-item set-bg" data-setbg="{{ asset('assets/img/insta-6.jpg') }}">
             <div class="inside-text">
                 <i class="ti-instagram"></i>
-                <h5><a href="#">Gadget Store</a></h5>
+                <h5><a href="#">Smart Poin</a></h5>
             </div>
         </div>
     </div>

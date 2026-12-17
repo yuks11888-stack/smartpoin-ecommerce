@@ -9,15 +9,15 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminProductController extends Controller
 {
-     public function index()
+    public function index()
     {
         $products = Product::latest()->get();
         return view('admin.products', compact('products'));
     }
 
-   public function create()
+    public function create()
     {
-    return view('admin.product-create');
+        return view('admin.product-create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -46,26 +46,32 @@ class AdminProductController extends Controller
 
         $gambar->storeAs('produk', $namaGambar, 'public');
 
-         Product::create([
-        'nama'      => $request->nama,
-        'deskripsi' => $request->deskripsi,
-        'gambar'    => $namaGambar,
-        'harga'     => $request->harga,
-        'stok'      => $request->stok,
-        'kategori'  => $request->kategori,
-        'tags'      => $request->tags,
-        'vendor'    => $request->vendor,
-        'brand'     => $request->brand,
-        'sku'       => $request->sku,
-    ]);
+        Product::create([
+            'nama'      => $request->nama,
+            'deskripsi' => $request->deskripsi,
+            'gambar'    => $namaGambar,
+            'harga'     => $request->harga,
+            'stok'      => $request->stok,
+            'kategori'  => $request->kategori,
+            'tags'      => $request->tags,
+            'vendor'    => $request->vendor,
+            'brand'     => $request->brand,
+            'sku'       => $request->sku,
+        ]);
 
-    return redirect()->route('AdminProducts')->with(['sukses' => 'Data Berhasil Ditambahkan']);
+        return redirect()->route('AdminProducts')->with(['sukses' => 'Data Berhasil Ditambahkan']);
     }
 
     public function edit($id)
     {
         $product = Product::findOrFail($id);
         return view('admin.product-edit', compact('product'));
+    }
+
+    public function show($id)
+    {
+        $product = Product::findOrFail($id);
+        return view('admin.product-details', compact('product'));
     }
 
     public function update(Request $request, $id): RedirectResponse

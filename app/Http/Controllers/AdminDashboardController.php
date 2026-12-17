@@ -14,7 +14,7 @@ class AdminDashboardController extends Controller
         $totalProduk = Product::count();
         $totalCustomer = User::where('role', 'customer')->count();
         $totalOrder = Order::count();
-        $pendapatan = Order::where('status', 'Lunas')->sum('total');
+        $pendapatan = Order::where('status_pembayaran', 'Berhasil')->sum('total');
         $orderTerbaru = Order::latest()->take(5)->get();
 
         return view('admin.dashboard', compact('totalProduk', 'totalCustomer', 'totalOrder', 'pendapatan', 'orderTerbaru'));

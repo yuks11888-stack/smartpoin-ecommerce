@@ -44,9 +44,9 @@
                         @foreach ($orderTerbaru as $order)
                         <tr>
                             <td><a href="{{ route('AdminOrdersShow', $order->id) }}">#{{ $order->id }}</a></td>
-                            <td>{{ $order->nama_penerima }}</td>
+                            <td>{{ $order->nama_depan }} {{ $order->nama_belakang }}</td>
                             <td>Rp{{ number_format($order->total, 0, ',', '.') }}</td>
-                            <td>{{ $order->status }}</td>
+                            <td>{{ $order->status_pembayaran }}</td>
                             <td>{{ $order->created_at->format('d M Y') }}</td>
                         </tr>
                         @endforeach

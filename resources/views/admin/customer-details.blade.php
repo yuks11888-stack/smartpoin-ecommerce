@@ -21,7 +21,7 @@
                             <th>Order Id</th>
                             <th>Alamat</th>
                             <th>Total</th>
-                            <th>Status</th>
+                            <th>Status Bayar</th>
                             <th>Tanggal</th>
                         </tr>
                     </thead>
@@ -29,9 +29,9 @@
                         @foreach ($orders as $order)
                         <tr>
                             <td>#{{ $order->id }}</td>
-                            <td>{{ $order->alamat }}, {{ $order->kota }}</td>
+                            <td>{{ $order->alamat_lengkap }}, {{ $order->kota }}</td>
                             <td>Rp{{ number_format($order->total, 0, ',', '.') }}</td>
-                            <td>{{ $order->status }}</td>
+                            <td>{{ $order->status_pembayaran }}</td>
                             <td>{{ $order->created_at->format('d M Y') }}</td>
                         </tr>
                         @endforeach

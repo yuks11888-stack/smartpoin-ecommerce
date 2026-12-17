@@ -17,7 +17,7 @@
                         @csrf
                         <button type="submit" style="border:0; background:none; padding:0;"><i class="fa fa-user"></i> Logout</button>
                     </form>
-                    <a href="{{ route('RiwayatPesanan') }}" class="login-panel"><i class="fa fa-list"></i> Pesanan Saya</a>
+                    <a href="{{ route('RiwayatOrder') }}" class="login-panel"><i class="fa fa-list"></i> Pesanan Saya</a>
                     <a href="{{ route('Profil') }}" class="login-panel"><i class="fa fa-user"></i> Profil</a>
                 @else
                     <a href="{{ route('Login') }}" class="login-panel"><i class="fa fa-user"></i>Login</a>

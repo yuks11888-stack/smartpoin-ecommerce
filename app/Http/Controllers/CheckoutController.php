@@ -3,98 +3,105 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Product;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
-     public function index()
+    public function index()
     {
-         $keranjang = session()->get('keranjang', []);
+        $keranjang = session()->get('keranjang', []);
+        $subtotal = 0;
 
-        if (count($keranjang) == 0) {
-            return redirect()->route('ShoppingCart');
+        foreach ($keranjang as $id => $item) {
+            $product = Product::find($id);
+            $subtotal += $product ? $product->harga * $item['jumlah'] : 0;
         }
 
-        $total = 0;
-        foreach ($keranjang as $item) {
-            $total += $item['harga'] * $item['jumlah'];
-        }
+        $total = $subtotal;
 
-        return view('landing.checkout', compact('keranjang', 'total'));
+        return view('landing.checkout', compact('keranjang', 'subtotal', 'total'));
     }
 
-     public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         $request->validate([
-            'nama_depan' => 'required',
-            'alamat'     => 'required',
-            'kota'       => 'required',
-            'email'      => 'required|email',
-            'telepon'    => 'required|numeric',
-        ], [
-            'nama_depan.required' => 'Nama depan wajib diisi',
-            'alamat.required'     => 'Alamat wajib diisi',
-            'kota.required'       => 'Kota wajib diisi',
-            'email.required'      => 'Email wajib diisi',
-            'email.email'         => 'Format email salah',
-            'telepon.required'    => 'Nomor telepon wajib diisi',
-            'telepon.numeric'     => 'Nomor telepon harus angka',
+            'nama_depan' => 'required|string|max:255',
+            'nama_belakang' => 'required|string|max:255',
+            'nama_perusahaan' => 'nullable|string|max:255',
+            'negara' => 'required|string|max:255',
+            'alamat_lengkap' => 'required|string',
+            'kode_pos' => 'nullable|string|max:20',
+            'kota' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'nomor_telepon' => 'required|string|max:20',
+            'buat_akun' => 'nullable|boolean',
+            'metode_pembayaran' => 'required|in:gopay,dana,ovo,shopeepay,other_qris,bca_va,bni_va,bri_va,echannel,seabank_va',
         ]);
 
         $keranjang = session()->get('keranjang', []);
 
-        if (count($keranjang) == 0) {
-            return redirect()->route('ShoppingCart');
+        if (empty($keranjang)) {
+            return redirect()->route('ShoppingCart')
+                ->with('error', 'Keranjang belanja masih kosong.');
         }
 
-        $total = 0;
-        foreach ($keranjang as $item) {
-            $total += $item['harga'] * $item['jumlah'];
+        $detailPesanan = [];
+        $subtotal = 0;
+
+        foreach ($keranjang as $id => $item) {
+            $product = Product::findOrFail($id);
+            $jumlah = max(1, (int) $item['jumlah']);
+            $harga = $product->harga;
+            $totalItem = $harga * $jumlah;
+
+            $subtotal += $totalItem;
+
+            $detailPesanan[] = [
+                'product_id' => $product->id,
+                'jumlah' => $jumlah,
+                'harga' => $harga,
+                'subtotal' => $totalItem,
+            ];
         }
 
-        $order = Order::create([
-            'user_id'       => Auth::id(),
-            'nama_penerima' => $request->nama_depan . ' ' . $request->nama_belakang,
-            'alamat'        => $request->alamat . ' ' . $request->alamat_detail,
-            'kota'          => $request->kota,
-            'kode_pos'      => $request->kode_pos,
-            'email'         => $request->email,
-            'telepon'       => $request->telepon,
-            'total'         => $total,
-        ]);
-
-         foreach ($keranjang as $id => $item) {
-            OrderItem::create([
-                'order_id'   => $order->id,
-                'product_id' => $id,
-                'nama'       => $item['nama'],
-                'harga'      => $item['harga'],
-                'jumlah'     => $item['jumlah'],
+        $order = DB::transaction(function () use ($request, $detailPesanan, $subtotal) {
+            $order = Order::create([
+                'user_id' => auth()->id(),
+                'nomor_pesanan' => 'SP-' . date('Ymd') . '-' . strtoupper(Str::random(6)),
+                'nama_depan' => $request->nama_depan,
+                'nama_belakang' => $request->nama_belakang,
+                'nama_perusahaan' => $request->nama_perusahaan,
+                'negara' => $request->negara,
+                'alamat_lengkap' => $request->alamat_lengkap,
+                'kode_pos' => $request->kode_pos,
+                'kota' => $request->kota,
+                'email' => $request->email,
+                'nomor_telepon' => $request->nomor_telepon,
+                'buat_akun' => $request->boolean('buat_akun'),
+                'subtotal' => $subtotal,
+                'total' => $subtotal,
+                'metode_pembayaran' => $request->metode_pembayaran,
             ]);
-        }
 
-        // keranjang dikosongkan setelah jadi pesanan
+            foreach ($detailPesanan as $item) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $item['product_id'],
+                    'jumlah' => $item['jumlah'],
+                    'harga' => $item['harga'],
+                    'subtotal' => $item['subtotal'],
+                ]);
+            }
+
+            return $order;
+        });
+
         session()->forget('keranjang');
 
-        return redirect()->route('Pesanan', $order->id);
+        return redirect()->route('PaymentPage', $order->id);
     }
-
-    public function pesanan($id)
-    {
-        $order = Order::where('user_id', Auth::id())->findOrFail($id);
-
-        return view('landing.pesanan', compact('order'));
-    }
-
-    public function riwayat()
-    {
-        $orders = Order::where('user_id', Auth::id())->latest()->get();
-
-        return view('landing.pesanan-saya', compact('orders'));
-    }
-
-
 }

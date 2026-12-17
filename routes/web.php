@@ -22,6 +22,8 @@ use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminContactController;
 use App\Http\Controllers\AdminFaqController;
 use App\Http\Controllers\AdminProfileController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\RiwayatOrderController;
 
 Route::get('/', [HomeController::class, 'index'])->name('Home');
 Route::get('/product', [ProductsController::class, 'index'])->name('Product');
@@ -34,11 +36,17 @@ Route::get('/shopping-cart/hapus/{id}', [ShoppingCartController::class, 'hapus']
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('Checkout');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('CheckoutStore');
-    Route::get('/pesanan/{id}', [CheckoutController::class, 'pesanan'])->name('Pesanan');
-    Route::get('/pesanan-saya', [CheckoutController::class, 'riwayat'])->name('RiwayatPesanan');
+    Route::post('/payment/generate', [PaymentController::class, 'generate'])->name('PaymentGenerate');
+    Route::get('/payment/{order}', [PaymentController::class, 'show'])->name('PaymentPage');
+    Route::post('/payment/check-status', [PaymentController::class, 'checkStatus'])->name('PaymentCheckStatus');
+    Route::get('/riwayat-order', [RiwayatOrderController::class, 'index'])->name('RiwayatOrder');
+    Route::get('/detail-order/{id}', [RiwayatOrderController::class, 'show'])->name('DetailOrder');
     Route::get('/profil', [ProfilController::class, 'index'])->name('Profil');
     Route::post('/profil', [ProfilController::class, 'update'])->name('ProfilUpdate');
 });
+
+// notifikasi dari server Midtrans (tidak ada sesi login, jadi di luar grup auth)
+Route::post('/payment/notifikasi', [PaymentController::class, 'notifikasiPembayaran'])->name('PaymentNotifikasi');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
 Route::get('/blog-details', [BlogDetailsController::class, 'index'])->name('BlogDetails');
@@ -61,9 +69,14 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-products/{id}/edit', [AdminProductController::class, 'edit'])->name('AdminProductsEdit');
     Route::post('/admin-products/{id}', [AdminProductController::class, 'update'])->name('AdminProductsUpdate');
     Route::get('/admin-products/{id}/delete', [AdminProductController::class, 'destroy'])->name('AdminProductsDelete');
+    Route::get('/admin-products/{id}', [AdminProductController::class, 'show'])->name('AdminProductsShow');
     Route::get('/admin-orders', [AdminOrderController::class, 'index'])->name('AdminOrders');
+    Route::get('/admin-orders/create', [AdminOrderController::class, 'create'])->name('AdminOrdersCreate');
+    Route::post('/admin-orders', [AdminOrderController::class, 'store'])->name('AdminOrdersStore');
+    Route::get('/admin-orders/{id}/edit', [AdminOrderController::class, 'edit'])->name('AdminOrdersEdit');
+    Route::put('/admin-orders/{id}', [AdminOrderController::class, 'update'])->name('AdminOrdersUpdate');
+    Route::delete('/admin-orders/{id}', [AdminOrderController::class, 'destroy'])->name('AdminOrdersDelete');
     Route::get('/admin-orders/{id}', [AdminOrderController::class, 'show'])->name('AdminOrdersShow');
-    Route::post('/admin-orders/{id}', [AdminOrderController::class, 'update'])->name('AdminOrdersUpdate');
     Route::get('/admin-customers', [AdminCustomerController::class, 'index'])->name('AdminCustomers');
     Route::get('/admin-customers/{id}', [AdminCustomerController::class, 'show'])->name('AdminCustomersShow');
     Route::get('/admin-customers/{id}/delete', [AdminCustomerController::class, 'destroy'])->name('AdminCustomersDelete');

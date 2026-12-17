@@ -20,18 +20,56 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-3 col-md-6 col-sm-8 order-2 order-lg-1 produts-sidebar-filter">
+                   <style>
+                        .kat-pill {
+                            display: inline-block;
+                            padding: 10px 24px;
+                            background: var(--warna);
+                            color: #ffffff !important;
+                            border: 2px solid var(--warna);
+                            font-size: 16px;
+                            font-weight: 700;
+                            border-radius: 999px;
+                            text-decoration: none !important;
+                            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+                        }
+                        .kat-pill:hover {
+                            transform: translateY(-3px);
+                            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+                        }
+                        .kat-pill:active {
+                            transform: scale(0.95);
+                            background: #ffffff;
+                            color: var(--warna) !important;
+                            box-shadow: none;
+                        }
+                        .kat-pill.kat-aktif {
+                            box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--warna);
+                        }
+                    </style>
                     <div class="filter-widget">
                         <h4 class="fw-title">Kategori</h4>
-                        <ul class="filter-catagories">
-                            <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop & Komputer</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Tablet']) }}">Tablet</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Smartwatch']) }}">Smartwatch</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Audio & Headphone']) }}">Audio & Headphone</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris Gadget</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Kamera']) }}">Kamera</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Gaming']) }}">Gaming</a></li>
-                        </ul>
+                        @php
+                            $kategoriBanner = [
+                                'Smartphone'        => '#1f2a44',
+                                'Laptop & Komputer' => '#e7ab3c',
+                                'Tablet'            => '#2f8f83',
+                                'Smartwatch'        => '#8e44ad',
+                                'Audio & Headphone' => '#d35400',
+                                'Aksesoris Gadget'  => '#2980b9',
+                                'Kamera'            => '#c0392b',
+                                'Gaming'            => '#27ae60',
+                            ];
+                        @endphp
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
+                            @foreach ($kategoriBanner as $nama => $warna)
+                                <a href="{{ route('Product', ['kategori' => $nama]) }}"
+                                   class="kat-pill {{ request('kategori') == $nama ? 'kat-aktif' : '' }}"
+                                   style="--warna: {{ $warna }};">
+                                    {{ $nama }}
+                                </a>
+                            @endforeach
+                        </div>
                     </div>
                     <form id="form-filter" action="{{ route('Product') }}" method="GET">
                         <input type="hidden" name="kategori" value="{{ request('kategori') }}">

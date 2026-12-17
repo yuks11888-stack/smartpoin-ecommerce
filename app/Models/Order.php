@@ -3,24 +3,44 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\User;
 
 class Order extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'user_id',
-        'nama_penerima',
-        'alamat',
-        'kota',
+        'nomor_pesanan',
+        'nama_depan',
+        'nama_belakang',
+        'nama_perusahaan',
+        'negara',
+        'alamat_lengkap',
         'kode_pos',
+        'kota',
         'email',
-        'telepon',
+        'nomor_telepon',
+        'buat_akun',
+        'subtotal',
         'total',
-        'status',
-        'snap_token',
+        'metode_pembayaran',
+        'status_pembayaran',
+        'status_pesanan',
     ];
 
-    public function items()
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
     }
 }
