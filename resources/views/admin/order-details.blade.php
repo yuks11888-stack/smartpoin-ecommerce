@@ -13,19 +13,6 @@
 							</ol>
 						</nav>
 					</div>
-					<div class="ms-auto">
-						<div class="btn-group">
-							<button type="button" class="btn btn-primary">Settings</button>
-							<button type="button" class="btn btn-primary split-bg-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown">	<span class="visually-hidden">Toggle Dropdown</span>
-							</button>
-							<div class="dropdown-menu dropdown-menu-right dropdown-menu-lg-end">
-                <a class="dropdown-item" href="javascript:;">Action</a>
-								<a class="dropdown-item" href="javascript:;">Another action</a>
-								<a class="dropdown-item" href="javascript:;">Something else here</a>
-								<div class="dropdown-divider"></div>	<a class="dropdown-item" href="javascript:;">Separated link</a>
-							</div>
-						</div>
-					</div>
 				</div>
 				<!--end breadcrumb-->
 
@@ -39,31 +26,9 @@
                  <div class="overflow-auto">
                   <div class="btn-group position-static">
                     <div class="btn-group position-static">
-                      <button type="button" class="btn btn-outline-primary px-4">
+                      <button type="button" class="btn btn-outline-primary px-4" onclick="window.print()">
                         <i class="bi bi-printer-fill me-2"></i>Print
                       </button>
-                    </div>
-                    <div class="btn-group position-static">
-                      <button type="button" class="btn btn-outline-primary px-4">
-                        <i class="bi bi-arrow-clockwise me-2"></i>Refund
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="javascript:;">Action</a></li>
-                        <li><a class="dropdown-item" href="javascript:;">Another action</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="javascript:;">Something else here</a></li>
-                      </ul>
-                    </div>
-                    <div class="btn-group position-static">
-                      <button type="button" class="btn btn-outline-primary dropdown-toggle px-4" data-bs-toggle="dropdown" aria-expanded="false">
-                        More Actions
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="javascript:;">Action</a></li>
-                        <li><a class="dropdown-item" href="javascript:;">Another action</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="javascript:;">Something else here</a></li>
-                      </ul>
                     </div>
                   </div>
                 </div>
@@ -82,8 +47,6 @@
                   <thead class="table-light">
                     <tr>
                       <th>Product Name</th>
-                      <th>Color</th>
-                      <th>Size</th>
                       <th>Quantity</th>
                       <th>Price</th>
                       <th>Total</th>
@@ -108,8 +71,6 @@
 						   </div>
 						 </div>
                        </td>
-                       <td>-</td>
-                       <td>-</td>
                        <td>{{ $item->jumlah }}</td>
                        <td>Rp{{ number_format($item->harga, 0, ',', '.') }}</td>
                        <td>Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
@@ -135,22 +96,6 @@
                     <div class="d-flex justify-content-between">
                       <p class="fw-semi-bold">Items subtotal :</p>
                       <p class="fw-semi-bold">Rp{{ number_format($order->subtotal, 0, ',', '.') }}</p>
-                    </div>
-                    <div class="d-flex justify-content-between">
-                      <p class="fw-semi-bold">Discount :</p>
-                      <p class="text-danger fw-semi-bold">-Rp0</p>
-                    </div>
-                    <div class="d-flex justify-content-between">
-                      <p class="fw-semi-bold">Tax :</p>
-                      <p class="fw-semi-bold">Rp0</p>
-                    </div>
-                    <div class="d-flex justify-content-between">
-                      <p class="fw-semi-bold">Subtotal :</p>
-                      <p class="fw-semi-bold">Rp{{ number_format($order->subtotal, 0, ',', '.') }}</p>
-                    </div>
-                    <div class="d-flex justify-content-between">
-                      <p class="fw-semi-bold">Shipping Cost :</p>
-                      <p class="fw-semi-bold">Rp0</p>
                     </div>
                   </div>
                   <div class="d-flex justify-content-between border-top pt-4">
@@ -230,17 +175,6 @@
                   </div>
                 </div>
 
-                <div class="col">
-                  <div class="d-flex align-items-start gap-3 border p-3 rounded">
-                    <div class="detail-icon fs-5">
-                      <i class="bi bi-gift-fill"></i>
-                    </div>
-                    <div class="detail-info">
-                      <h6 class="fw-bold mb-1">Gift Order</h6>
-                      <p class="mb-0">{{ $order->buat_akun ? 'Yes' : 'No' }}</p>
-                    </div>
-                  </div>
-                </div>
 
                 <div class="col">
                   <div class="d-flex align-items-start gap-3 border p-3 rounded">

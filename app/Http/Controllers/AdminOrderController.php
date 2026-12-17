@@ -12,9 +12,26 @@ use Illuminate\Support\Str;
 
 class AdminOrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $orders = Order::latest()->get();
+        $query = Order::latest();
+
+        if ($request->cari) {
+            $cari = $request->cari;
+            $query->where(function ($q) use ($cari) {
+                $q->where('nomor_pesanan', 'like', '%' . $cari . '%')
+                  ->orWhere('nama_depan', 'like', '%' . $cari . '%')
+                  ->orWhere('nama_belakang', 'like', '%' . $cari . '%');
+            });
+        }
+        if ($request->status_pembayaran) {
+            $query->where('status_pembayaran', $request->status_pembayaran);
+        }
+        if ($request->status_pesanan) {
+            $query->where('status_pesanan', $request->status_pesanan);
+        }
+
+        $orders = $query->get();
         return view('admin.orders', compact('orders'));
     }
 

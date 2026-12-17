@@ -20,8 +20,6 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AdminCustomerController;
 use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminContactController;
-use App\Http\Controllers\AdminFaqController;
-use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RiwayatOrderController;
 
@@ -88,6 +86,4 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-contacts', [AdminContactController::class, 'index'])->name('AdminContacts');
     Route::get('/admin-contacts/{id}', [AdminContactController::class, 'show'])->name('AdminContactsShow');
     Route::get('/admin-contacts/{id}/delete', [AdminContactController::class, 'destroy'])->name('AdminContactsDelete');
-    Route::get('/admin-faqs', [AdminFaqController::class, 'index'])->name('AdminFaqs');
-    Route::get('/admin-profile', [AdminProfileController::class, 'index'])->name('AdminProfile');
 });

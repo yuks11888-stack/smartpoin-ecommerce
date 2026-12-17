@@ -96,8 +96,8 @@
         <div class="card">
           <div class="card-body">
             <div class="d-flex align-items-center justify-content-between">
-              <a href="{{ route('AdminOrders') }}" class="btn btn-danger px-4">Discard</a>
-              <button type="submit" class="btn btn-primary px-4">Publish</button>
+              <a href="{{ route('AdminOrders') }}" class="btn btn-danger px-4">Batal</a>
+              <button type="submit" class="btn btn-primary px-4">Simpan</button>
             </div>
           </div>
         </div>

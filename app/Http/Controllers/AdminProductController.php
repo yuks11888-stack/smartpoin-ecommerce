@@ -9,10 +9,31 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::latest()->get();
-        return view('admin.products', compact('products'));
+        $query = Product::latest();
+
+        if ($request->cari) {
+            $query->where('nama', 'like', '%' . $request->cari . '%');
+        }
+        if ($request->kategori) {
+            $query->where('kategori', $request->kategori);
+        }
+        if ($request->vendor) {
+            $query->where('vendor', $request->vendor);
+        }
+        if ($request->stok == 'tersedia') {
+            $query->where('stok', '>', 0);
+        } elseif ($request->stok == 'habis') {
+            $query->where('stok', '<=', 0);
+        }
+
+        $products = $query->get();
+        $daftarVendor = Product::whereNotNull('vendor')->where('vendor', '!=', '')->distinct()->orderBy('vendor')->pluck('vendor');
+        $jumlahSemua = Product::count();
+        $jumlahHabis = Product::where('stok', '<=', 0)->count();
+
+        return view('admin.products', compact('products', 'daftarVendor', 'jumlahSemua', 'jumlahHabis'));
     }
 
     public function create()
