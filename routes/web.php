@@ -80,11 +80,13 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin-customers/{id}/delete', [AdminCustomerController::class, 'destroy'])->name('AdminCustomersDelete');
     Route::get('/admin-blogs', [AdminBlogController::class, 'index'])->name('AdminBlogs');
     Route::get('/admin-blogs/create', [AdminBlogController::class, 'create'])->name('AdminBlogsCreate');
+    Route::get('/admin-blogs/{id}', [AdminBlogController::class, 'show'])->name('AdminBlogsShow');
     Route::post('/admin-blogs', [AdminBlogController::class, 'store'])->name('AdminBlogsStore');
     Route::get('/admin-blogs/{id}/edit', [AdminBlogController::class, 'edit'])->name('AdminBlogsEdit');
     Route::post('/admin-blogs/{id}', [AdminBlogController::class, 'update'])->name('AdminBlogsUpdate');
     Route::get('/admin-blogs/{id}/delete', [AdminBlogController::class, 'destroy'])->name('AdminBlogsDelete');
     Route::get('/admin-contacts', [AdminContactController::class, 'index'])->name('AdminContacts');
+    Route::get('/admin-contacts/{id}', [AdminContactController::class, 'show'])->name('AdminContactsShow');
     Route::get('/admin-contacts/{id}/delete', [AdminContactController::class, 'destroy'])->name('AdminContactsDelete');
     Route::get('/admin-faqs', [AdminFaqController::class, 'index'])->name('AdminFaqs');
     Route::get('/admin-profile', [AdminProfileController::class, 'index'])->name('AdminProfile');

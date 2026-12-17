@@ -25,9 +25,12 @@
                         <tr>
                             <td>{{ $contact->nama }}</td>
                             <td>{{ $contact->email }}</td>
-                            <td>{{ $contact->pesan }}</td>
+                            <td>{{ \Illuminate\Support\Str::limit($contact->pesan, 60) }}</td>
                             <td>{{ $contact->created_at->format('d M Y, H:i') }}</td>
-                            <td><a href="{{ route('AdminContactsDelete', $contact->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Hapus pesan ini?')">Hapus</a></td>
+                            <td>
+                                <a href="{{ route('AdminContactsShow', $contact->id) }}" class="btn btn-sm btn-info">Show</a>
+                                <a href="{{ route('AdminContactsDelete', $contact->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Hapus pesan ini?')">Hapus</a>
+                            </td>
                         </tr>
                         @endforeach
                     </tbody>

@@ -31,6 +31,7 @@
                             <td>{{ $blog->kategori }}</td>
                             <td>{{ $blog->created_at->format('d M Y') }}</td>
                             <td>
+                                <a href="{{ route('AdminBlogsShow', $blog->id) }}" class="btn btn-sm btn-info">Show</a>
                                 <a href="{{ route('AdminBlogsEdit', $blog->id) }}" class="btn btn-sm btn-primary">Edit</a>
                                 <a href="{{ route('AdminBlogsDelete', $blog->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Hapus blog ini?')">Hapus</a>
                             </td>

@@ -38,37 +38,20 @@
 
 <!-- Banner Section Begin -->
     <div class="banner-section spad">
-        <div class="container-fluid">
+        <div class="container">
             <div class="row">
-                <div class="col-lg-4">
-                    <a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/img/banner-1.png') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Smartphone</h4>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4">
-                    <a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/img/banner-2.png') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Laptop & Komputer</h4>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4">
-                    <a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">
-                        <div class="single-banner">
-                            <img src="{{ asset('assets/img/banner-3.png') }}" alt="">
-                            <div class="inner-text">
-                                <h4>Aksesoris Gadget</h4>
-                            </div>
-                        </div>
-                    </a>
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <h2>Belanja Sesuai Kebutuhan</h2>
+                        <p>Pilih kategori gadget favoritmu, mulai dari smartphone, laptop, hingga aksesori pendukung aktivitas sehari-hari.</p>
+                    </div>
+                    <div class="filter-control">
+                        <ul>
+                            @foreach (['Smartphone', 'Laptop & Komputer', 'Tablet', 'Smartwatch', 'Audio & Headphone', 'Aksesoris Gadget', 'Kamera', 'Gaming'] as $nama)
+                            <li><a href="{{ route('Product', ['kategori' => $nama]) }}" class="text-dark">{{ $nama }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,10 +69,8 @@
                     </div>
                 </div>
                 <div class="col-lg-8 offset-lg-1">
-                    <div class="filter-control">
-                        <ul>
-                            <li class="active">Produk Terbaru</li>
-                        </ul>
+                    <div class="section-title">
+                        <h2>Produk Terbaru</h2>
                     </div>
                     <div class="product-slider owl-carousel">
                         @foreach ($produkTerbaru as $produk)
@@ -164,10 +145,8 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-8">
-                    <div class="filter-control">
-                        <ul>
-                           <li class="active">Beli Sekarang!!</li>
-                        </ul>
+                    <div class="section-title">
+                        <h2>Beli Sekarang</h2>
                     </div>
                     <div class="product-slider owl-carousel">
                         @foreach ($produkPilihan as $produk)

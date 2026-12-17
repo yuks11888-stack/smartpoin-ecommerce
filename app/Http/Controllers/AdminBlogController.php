@@ -51,6 +51,12 @@ class AdminBlogController extends Controller
         return redirect()->route('AdminBlogs')->with(['sukses' => 'Data Berhasil Ditambahkan']);
     }
 
+    public function show($id)
+    {
+        $blog = Blog::findOrFail($id);
+        return view('admin.blog-details', compact('blog'));
+    }
+
     public function edit($id)
     {
         $blog = Blog::findOrFail($id);

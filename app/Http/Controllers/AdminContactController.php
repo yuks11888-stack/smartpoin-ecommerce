@@ -13,6 +13,12 @@ class AdminContactController extends Controller
         return view('admin.contacts', compact('contacts'));
     }
 
+    public function show($id)
+    {
+        $contact = Contact::findOrFail($id);
+        return view('admin.contact-details', compact('contact'));
+    }
+
     public function destroy($id)
     {
         Contact::findOrFail($id)->delete();
