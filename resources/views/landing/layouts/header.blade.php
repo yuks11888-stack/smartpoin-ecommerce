@@ -136,6 +136,7 @@
                     <li class="active"><a href="{{ route('Home') }}">Home</a></li>
                     <li><a href="{{ route('Product') }}">Shop</a>
                         <ul class="dropdown">
+                            <li><a href="{{ route('Product') }}">Semua Kategori</a></li>
                             <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
                             <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop & Komputer</a></li>
                             <li><a href="{{ route('Product', ['kategori' => 'Tablet']) }}">Tablet</a></li>

@@ -387,8 +387,6 @@ class ProductSeeder extends Seeder
             ],
         ];
 
-        // contoh pilihan warna dan varian per kategori, bisa diubah lewat Edit Produk di admin.
-        // kategori yang tidak ada di sini (headset, casing, kamera, dll) tidak punya pilihan.
         $pilihan = [
             'Smartphone' => [
                 'warna'  => 'Hitam, Putih, Biru',

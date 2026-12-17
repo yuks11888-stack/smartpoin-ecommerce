@@ -21,7 +21,6 @@ class PaymentController extends Controller
         Config::$is3ds = true;
     }
 
-    // Membuat Pembayaran Midtrans
     public function generate(Request $request)
     {
         $request->validate([
@@ -46,10 +45,8 @@ class PaymentController extends Controller
         }
     }
 
-    // Menampilkan Halaman Pembayaran
     public function show(Order $order)
     {
-        // pesanan hanya boleh dibuka oleh pemiliknya
         abort_if($order->user_id != auth()->id(), 403);
 
         try {
@@ -57,10 +54,6 @@ class PaymentController extends Controller
                 ->latest()
                 ->first();
 
-            // token pembayaran baru hanya dibuat untuk pesanan yang masih menunggu bayar.
-            // pesanan yang sudah kedaluwarsa/dibatalkan tidak dibuatkan token lagi karena
-            // Midtrans menolak nomor pesanan yang sama dipakai dua kali, jadi pembeli
-            // diarahkan checkout ulang (lihat pesan di halaman pembayaran).
             if ($order->status_pembayaran == 'Pending' && (!$payment || empty($payment->snap_token))) {
                 $payment = $this->createSnap($order);
             }
@@ -83,7 +76,6 @@ class PaymentController extends Controller
         }
     }
 
-    // Membuat Transaksi Snap
     private function createSnap(Order $order)
     {
         $payment = Payment::where('order_id', $order->id)
@@ -123,7 +115,6 @@ class PaymentController extends Controller
         ]);
     }
 
-    // Memeriksa Status Pembayaran
     public function checkStatus(Request $request)
     {
         $request->validate([
@@ -150,7 +141,6 @@ class PaymentController extends Controller
         }
     }
 
-    // Menerima Notifikasi Pembayaran
     public function notifikasiPembayaran(Request $request)
     {
         $data = $request->all();
@@ -204,7 +194,6 @@ class PaymentController extends Controller
         }
     }
 
-    // Memperbarui Status Pembayaran
     private function updatePaymentStatus(Order $order, array $data)
     {
         $status = $data['transaction_status'];
@@ -241,8 +230,6 @@ class PaymentController extends Controller
                     : $payment->paid_at,
             ]);
 
-            // kunci baris pesanan supaya notifikasi dan cek status yang datang bersamaan
-            // tidak sama-sama mengurangi stok
             $orderTerkunci = Order::with('orderItems')->lockForUpdate()->find($order->id);
             $sudahLunas = $orderTerkunci->status_pembayaran == 'Berhasil';
 

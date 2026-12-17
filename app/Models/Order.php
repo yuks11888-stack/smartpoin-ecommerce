@@ -45,8 +45,6 @@ class Order extends Model
         return $this->hasMany(Payment::class);
     }
 
-    // kurangi stok produk sesuai isi pesanan (stok tidak akan kurang dari 0)
-    // dipanggil satu kali saja, yaitu saat status pembayaran berubah jadi Berhasil
     public function kurangiStok()
     {
         foreach ($this->orderItems as $item) {

@@ -17,7 +17,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo('/login');
 
-        // notifikasi dari Midtrans dikirim tanpa token CSRF
         $middleware->validateCsrfTokens(except: [
             'payment/notifikasi',
         ]);

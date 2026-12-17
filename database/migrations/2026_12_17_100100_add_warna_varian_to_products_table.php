@@ -12,9 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            // pilihan dipisah koma, contoh: "Hitam, Putih, Biru"
             $table->string('warna')->nullable()->after('sku');
-            // contoh: "8GB/128GB, 12GB/256GB"
             $table->string('varian')->nullable()->after('warna');
         });
     }

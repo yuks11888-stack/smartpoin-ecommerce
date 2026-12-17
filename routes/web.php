@@ -45,7 +45,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/profil', [ProfilController::class, 'update'])->name('ProfilUpdate');
 });
 
-// notifikasi dari server Midtrans (tidak ada sesi login, jadi di luar grup auth)
 Route::post('/payment/notifikasi', [PaymentController::class, 'notifikasiPembayaran'])->name('PaymentNotifikasi');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('Blog');
@@ -60,7 +59,6 @@ Route::post('/login', [LoginController::class, 'store'])->name('LoginStore');
 Route::post('/register', [RegisterController::class, 'store'])->name('RegisterStore');
 Route::post('/logout', [LoginController::class, 'logout'])->name('Logout');
 
-// admin
 Route::middleware('admin')->group(function () {
     Route::get('/admin-dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/admin-products', [AdminProductController::class, 'index'])->name('AdminProducts');

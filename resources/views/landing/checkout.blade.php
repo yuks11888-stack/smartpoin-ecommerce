@@ -24,9 +24,6 @@
 
             <div class="row">
                 <div class="col-lg-6">
-                    <div class="checkout-content">
-                        <a href="{{ route('Login') }}" class="content-btn">Klik di sini untuk login</a>
-                    </div>
 
                     <h4>Informasi Pengiriman</h4>
 
@@ -139,24 +136,10 @@
                                 @enderror
                             </div>
                         </div>
-
-                        <div class="col-lg-12">
-                            <div class="create-item">
-                                <label for="acc-create">
-                                    Buat akun baru?
-                                    <input type="checkbox" id="acc-create" name="buat_akun" value="1"
-                                        {{ old('buat_akun') ? 'checked' : '' }}>
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="checkout-content">
-                        <input type="text" placeholder="Masukkan kode voucher">
-                    </div>
 
                     <div class="place-order">
                         <h4>Pesanan Anda</h4>

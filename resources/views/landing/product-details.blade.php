@@ -1,7 +1,6 @@
 @extends('landing.layouts.app')
 @section('content')
 <style>
-    /* label pilihan warna / RAM dibuat selebar tulisannya */
     .product-details .pd-size-choose { margin-bottom: 20px; }
     .product-details .pd-size-choose h6 { margin-bottom: 8px; }
     .product-details .pd-size-choose .sc-item { margin-right: 8px; margin-bottom: 8px; }

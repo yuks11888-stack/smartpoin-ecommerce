@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('nomor_pesanan')->unique();
 
-            // Informasi Pengiriman
             $table->string('nama_depan');
             $table->string('nama_belakang');
             $table->string('nama_perusahaan')->nullable();
@@ -26,18 +25,14 @@ return new class extends Migration
             $table->string('email');
             $table->string('nomor_telepon');
 
-            // Pembuatan Akun
             $table->boolean('buat_akun')->default(false);
 
-            // Informasi Pesanan
             $table->decimal('subtotal', 12, 2);
             $table->decimal('total', 12, 2);
 
-            // Informasi Pembayaran
             $table->string('metode_pembayaran');
             $table->string('status_pembayaran')->default('Pending');
 
-            // Status Pesanan
             $table->string('status_pesanan')->default('Pending');
 
             $table->timestamps();

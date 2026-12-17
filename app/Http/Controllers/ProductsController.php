@@ -15,7 +15,6 @@ class ProductsController extends Controller
             $query->where('kategori', $request->kategori);
         }
 
-        // pencarian dari header dan tags
         if ($request->cari) {
             $cari = $request->cari;
             $query->where(function ($q) use ($cari) {
@@ -30,7 +29,6 @@ class ProductsController extends Controller
             $query->whereIn('brand', $request->brand);
         }
 
-        // yang diambil angkanya saja, huruf Rp dibuang
         if ($request->min) {
             $query->where('harga', '>=', (int) preg_replace('/\D/', '', $request->min));
         }

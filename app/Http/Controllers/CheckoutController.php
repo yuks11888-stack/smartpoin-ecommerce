@@ -52,7 +52,6 @@ class CheckoutController extends Controller
         $detailPesanan = [];
         $subtotal = 0;
 
-        // jumlah per produk (satu produk bisa muncul di beberapa baris karena warna/varian beda)
         $jumlahPerProduk = [];
         foreach ($keranjang as $item) {
             $jumlahPerProduk[$item['product_id']] = ($jumlahPerProduk[$item['product_id']] ?? 0) + (int) $item['jumlah'];

@@ -30,7 +30,6 @@ class ShoppingCartController extends Controller
             return redirect()->route('Productdetail', $id)->with(['error' => 'Stok produk ini habis']);
         }
 
-        // produk yang punya pilihan warna / varian harus dipilih dulu di halaman detail
         $warna = $request->input('warna');
         $varian = $request->input('varian');
 
@@ -41,10 +40,8 @@ class ShoppingCartController extends Controller
             return redirect()->route('Productdetail', $id)->with(['error' => 'Pilih varian (RAM/penyimpanan) terlebih dahulu']);
         }
 
-        // satu baris keranjang = satu produk dengan pilihan yang sama
         $key = $product->id . '-' . substr(md5($warna . '|' . $varian), 0, 6);
 
-        // jumlah tidak boleh melebihi stok (dihitung dari semua baris produk yang sama)
         $sisa = $product->stok - $this->jumlahProduk($keranjang, $product->id, $key);
 
         if ($sisa < 1) {
@@ -59,7 +56,6 @@ class ShoppingCartController extends Controller
             $pesan = 'Jumlah disesuaikan dengan stok yang tersedia (' . $product->stok . ' unit)';
         }
 
-        // pilihan yang sama sudah di keranjang sebanyak sisa stok, tidak ada yang bisa ditambah
         if ($jumlah < 1) {
             return redirect()->route('ShoppingCart')->with(['error' => 'Jumlah ' . $product->nama . ' di keranjang sudah mencapai stok']);
         }
@@ -122,7 +118,6 @@ class ShoppingCartController extends Controller
         return redirect()->route('ShoppingCart')->with(['sukses' => 'Produk dihapus dari keranjang']);
     }
 
-    // jumlah produk ini di keranjang, tidak termasuk baris yang sedang diubah
     private function jumlahProduk($keranjang, $productId, $kecualiKey)
     {
         $total = 0;

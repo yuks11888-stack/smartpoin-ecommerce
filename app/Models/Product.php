@@ -21,7 +21,6 @@ class Product extends Model
         'varian',
     ];
 
-    // pilihan warna disimpan satu kolom dipisah koma, ini mengubahnya jadi array
     public function daftarWarna()
     {
         return $this->pecahPilihan($this->warna);

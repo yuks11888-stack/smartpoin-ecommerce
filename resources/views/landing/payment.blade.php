@@ -169,8 +169,6 @@
 </script>
 
 <script>
-    // minta server menanyakan status terbaru ke Midtrans, lalu muat ulang halaman
-    // (supaya status tetap berubah walau notifikasi Midtrans belum sampai ke server)
     function cekStatus() {
         fetch("{{ route('PaymentCheckStatus') }}", {
             method: 'POST',
@@ -179,8 +177,16 @@
                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
             },
             body: JSON.stringify({ order_id: {{ $order->id }} })
+        }).then(function(res) {
+            return res.json();
+        }).then(function(data) {
+            if (!data.success) {
+                alert('Status pembayaran belum bisa diperbarui: ' + data.message);
+            }
+        }).catch(function() {
+            alert('Status pembayaran belum bisa diperbarui.');
         }).finally(function() {
-            window.location.reload();
+            window.location.href = "{{ route('DetailOrder', $order->id) }}";
         });
     }
 

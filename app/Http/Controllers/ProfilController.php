@@ -33,7 +33,6 @@ class ProfilController extends Controller
             'email' => $request->email,
         ];
 
-        // password cuma diganti kalau diisi
         if ($request->password) {
             $data['password'] = $request->password;
         }

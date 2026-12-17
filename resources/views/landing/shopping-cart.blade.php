@@ -77,13 +77,6 @@
                                 <a href="{{ route('Product') }}" class="primary-btn continue-shop">Lanjut Belanja</a>
                                 <button type="submit" form="form-keranjang" class="primary-btn up-cart">Perbarui Keranjang</button>
                             </div>
-                            <div class="discount-coupon">
-                                <h6>Kode Diskon</h6>
-                                <form action="#" class="coupon-form">
-                                    <input type="text" placeholder="Masukkan kode promo">
-                                    <button type="submit" class="site-btn coupon-btn">Gunakan</button>
-                                </form>
-                            </div>
                         </div>
                         <div class="col-lg-4 offset-lg-4">
                             <div class="proceed-checkout">

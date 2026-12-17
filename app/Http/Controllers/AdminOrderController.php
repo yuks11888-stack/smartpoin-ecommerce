@@ -100,7 +100,6 @@ class AdminOrderController extends Controller
 
         $order = Order::with('orderItems')->findOrFail($id);
 
-        // stok dikurangi satu kali saja, yaitu saat pembayaran baru ditandai Berhasil
         if ($request->status_pembayaran == 'Berhasil' && $order->status_pembayaran != 'Berhasil') {
             $order->kurangiStok();
         }

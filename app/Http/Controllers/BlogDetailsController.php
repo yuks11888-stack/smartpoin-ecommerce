@@ -11,7 +11,6 @@ class BlogDetailsController extends Controller
     {
         $blog = Blog::findOrFail($id);
 
-        // artikel sebelumnya (lebih lama) dan selanjutnya (lebih baru)
         $sebelumnya = Blog::where('id', '<', $blog->id)->orderBy('id', 'desc')->first();
         $selanjutnya = Blog::where('id', '>', $blog->id)->orderBy('id')->first();
 
