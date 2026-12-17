@@ -163,14 +163,31 @@
 </script>
 
 <script>
+    // minta server menanyakan status terbaru ke Midtrans, lalu muat ulang halaman
+    // (supaya status tetap berubah walau notifikasi Midtrans belum sampai ke server)
+    function cekStatus() {
+        fetch("{{ route('PaymentCheckStatus') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': "{{ csrf_token() }}"
+            },
+            body: JSON.stringify({ order_id: {{ $order->id }} })
+        }).finally(function() {
+            window.location.reload();
+        });
+    }
+
     document.getElementById('pay-button').addEventListener('click', function() {
         snap.pay(this.dataset.token, {
             onSuccess: function() {
                 document.getElementById('status-pembayaran').innerText =
-                    'Pembayaran diterima, menunggu konfirmasi server.';
+                    'Pembayaran diterima, memeriksa status...';
+                cekStatus();
             },
             onPending: function() {
                 document.getElementById('status-pembayaran').innerText = 'Pending';
+                cekStatus();
             },
             onError: function() {
                 alert('Pembayaran gagal. Silakan coba kembali.');

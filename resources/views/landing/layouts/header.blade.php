@@ -134,20 +134,25 @@
                     <li><a href="{{ route('Product') }}">Shop</a>
                         <ul class="dropdown">
                             <li><a href="{{ route('Product', ['kategori' => 'Smartphone']) }}">Smartphone</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop</a></li>
-                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Laptop & Komputer']) }}">Laptop & Komputer</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Tablet']) }}">Tablet</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Smartwatch']) }}">Smartwatch</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Audio & Headphone']) }}">Audio & Headphone</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Aksesoris Gadget']) }}">Aksesoris Gadget</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Kamera']) }}">Kamera</a></li>
+                            <li><a href="{{ route('Product', ['kategori' => 'Gaming']) }}">Gaming</a></li>
                         </ul>
                     </li>
                     <li><a href="{{ route('Blog') }}">Blog</a></li>
                     <li><a href="{{ route('Contact') }}">Contact</a></li>
                     <li><a href="#">Pages</a>
                         <ul class="dropdown">
-                            <li><a href="{{ route('BlogDetails') }}">Blog Details</a></li>
                             <li><a href="{{ route('ShoppingCart') }}">Shopping Cart</a></li>
                             <li><a href="{{ route('Checkout') }}">Checkout</a></li>
                             <li><a href="{{ route('FAQ') }}">FAQ</a></li>
-                            <li><a href="{{ route('Register') }}">Register</a></li>
-                            <li><a href="{{ route('Login') }}">Login</a></li>
+                            @guest
+                                <li><a href="{{ route('Register') }}">Register</a></li>
+                            @endguest
                         </ul>
                     </li>
                 </ul>
