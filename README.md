@@ -1,3 +1,22 @@
+# Smart Poin - E-Commerce Gadget
+
+Toko online gadget berbasis Laravel 12 (PHP 8.2, MySQL) dengan pembayaran Midtrans Snap (Sandbox).
+
+## Cara menjalankan
+
+1. `composer install`
+2. Salin `.env.example` menjadi `.env`, lalu isi kunci Midtrans Sandbox (`MIDTRANS_MERCHANT_ID`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY`)
+3. `php artisan key:generate`
+4. Siapkan database `smartpoin` dengan salah satu cara:
+   - **Import file database:** buka phpMyAdmin, lalu import `database/smartpoin.sql` (sudah termasuk tabel dan data awal), atau
+   - **Lewat Laravel:** buat database kosong `smartpoin`, lalu jalankan `php artisan migrate:fresh --seed`
+5. `php artisan storage:link`
+6. `php artisan serve`, lalu buka http://127.0.0.1:8000
+
+Akun admin: `admin@gmail.com` / `admin123`. Akun customer dibuat lewat halaman Register.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
