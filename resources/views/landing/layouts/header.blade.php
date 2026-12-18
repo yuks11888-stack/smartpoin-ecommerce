@@ -52,8 +52,7 @@
                 </div>
                 <div class="col-lg-7 col-md-7">
                     <div class="advanced-search">
-                        <button type="button" class="category-btn">All Catagory</button>
-                         <form action="{{ route('Product') }}" method="GET" class="input-group">
+                         <form action="{{ route('Product') }}" method="GET" class="input-group mw-100">
                             <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari produk gadget...">
                             <button type="submit"><i class="ti-search"></i></button>
                         </form>

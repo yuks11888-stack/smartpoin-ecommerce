@@ -229,7 +229,6 @@
     <!-- Partner Logo Section End -->
 
 <script>
-    // jumlah beli tidak boleh lebih dari stok
     window.addEventListener('load', function () {
         $('.pro-qty .qtybtn').on('click', function () {
             var input = $(this).parent().find('input');

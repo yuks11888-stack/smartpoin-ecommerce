@@ -32,9 +32,7 @@
                     <li><a href="{{ route('AdminProductsCreate') }}"><span class="material-symbols-outlined">arrow_right</span>Tambah Produk</a></li>
                     <li><a href="{{ route('AdminProducts') }}"><span class="material-symbols-outlined">arrow_right</span>Produk</a></li>
                     <li><a href="{{ route('AdminCustomers') }}"><span class="material-symbols-outlined">arrow_right</span>Customers</a></li>
-                    <li><a href="{{ route('AdminCustomers') }}"><span class="material-symbols-outlined">arrow_right</span>Customer Details</a></li>
                     <li><a href="{{ route('AdminOrders') }}"><span class="material-symbols-outlined">arrow_right</span>Orders</a></li>
-                    <li><a href="{{ route('AdminOrders') }}"><span class="material-symbols-outlined">arrow_right</span>Order Details</a></li>
                     <li><a href="{{ route('AdminContacts') }}"><span class="material-symbols-outlined">arrow_right</span>Pesan Masuk</a></li>
                     </li>
                   </ul>

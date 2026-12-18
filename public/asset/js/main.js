@@ -3,9 +3,6 @@ $(function() {
 	"use strict";
 
 
-// app dropdown
-new PerfectScrollbar(".app-container")
-new PerfectScrollbar(".header-notifications-list")
 
 
 $(".sidebar-close").on("click", function() {
